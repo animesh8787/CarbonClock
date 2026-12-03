@@ -31,12 +31,19 @@ export default function Leaderboard() {
   const [loading, setLoading] = useState(true);
   const [joinCode, setJoinCode] = useState("");
   const [busy, setBusy] = useState(false);
+  const [noCircle, setNoCircle] = useState(false);
 
   const load = async () => {
     try {
       setLoading(true);
+      setNoCircle(false);
       const [boards, sum] = await Promise.all([
-        gamificationApi.leaderboards(),
+        // 400 here only means "not in a circle yet": a normal state for a new account, not an error
+        gamificationApi.leaderboards().catch((err) => {
+          if (err.status !== 400) throw err;
+          setNoCircle(true);
+          return null;
+        }),
         carbonApi.summary().catch(() => null),
       ]);
       setData(boards);
@@ -129,6 +136,17 @@ export default function Leaderboard() {
       </div>
 
       {loading && <SkeletonList count={4} />}
+
+      {!loading && noCircle && (
+        <div className="empty-state">
+          <IconTile name="circles" size={26} className="empty-state-icon" />
+          <h3>You're not in any circle yet</h3>
+          <p>Leaderboards compare you with friends. Create a circle or join one with a code.</p>
+          <div className="empty-actions">
+            <Link to="/circles" className="btn btn--primary">Create or join a circle</Link>
+          </div>
+        </div>
+      )}
 
       {!loading && data?.isProvisional && (
         <>

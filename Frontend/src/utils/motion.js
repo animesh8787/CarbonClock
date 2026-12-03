@@ -7,6 +7,21 @@ const reduced = () => typeof window !== "undefined" && window.matchMedia?.("(pre
 const automated = () => typeof navigator !== "undefined" && navigator.webdriver;
 
 /**
+ * Phone tab rows scroll sideways, so a page opened straight on a later tab
+ * would hide the selected one. Re-centres only when the selection or the sizes
+ * change, so it never fights the person's own swiping.
+ */
+export function keepActiveTabInView(list) {
+  const active = list.querySelector(":scope > .is-active");
+  if (!active) return;
+  const key = `${active.offsetLeft},${active.offsetWidth},${list.clientWidth}`;
+  if (list.dataset.shown === key) return;
+  list.dataset.shown = key;
+  const a = active.getBoundingClientRect(), l = list.getBoundingClientRect();
+  if (a.left < l.left || a.right > l.right) list.scrollLeft += a.left - l.left - (l.width - a.width) / 2;
+}
+
+/**
  * Sliding highlight for tab rows and segmented controls: one pill moves to
  * the selected tab instead of the colour jumping. Works on every
  * [role=tablist] that uses .tab / .seg-btn, so pages don't need changes.
@@ -16,7 +31,8 @@ export function initTabGliders(root) {
   let frame = 0;
   const place = () => {
     frame = 0;
-    root.querySelectorAll('.tab-row[role="tablist"], .seg[role="tablist"]').forEach((list) => {
+    root.querySelectorAll(".tab-row").forEach(keepActiveTabInView);
+    root.querySelectorAll('.tab-row[role="tablist"],.seg[role="tablist"]').forEach((list) => {
       const active = list.querySelector(":scope > .is-active");
       let glider = list.querySelector(":scope > .tab-glider");
       if (!glider) {

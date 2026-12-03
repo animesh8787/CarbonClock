@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState, useSyncExternalStore } from "react";
 import Icon from "./Icon";
 import { useT } from "../i18n/LanguageContext";
 
@@ -36,8 +36,14 @@ const tipPos = (pct) => (pct > 70
   : pct < 25 ? { left: `${pct}%`, transform: "translateX(-14px)" }
   : { left: `${pct}%`, transform: "translateX(-50%)" });
 
+// A phone gets its own narrower drawing: scaling the wide one down made it a thin strip with 4px text.
+const phoneQuery = () => window.matchMedia?.("(max-width: 640px)");
+const watchPhone = (fn) => { const q = phoneQuery(); q?.addEventListener?.("change", fn); return () => q?.removeEventListener?.("change", fn); };
+const isPhone = () => !!phoneQuery()?.matches;
+
 export default function TrendExplorer({ series = {} }) {
   const { t } = useT();
+  const phone = useSyncExternalStore(watchPhone, isPhone);
   const [metric, setMetric] = useState("emissions");
   // Open on the range that actually has data: a new user with only this
   // month's logs sees their days, not eleven empty months.
@@ -82,7 +88,9 @@ export default function TrendExplorer({ series = {} }) {
   const change = lastTwo[0] > 0 ? Math.round(((lastTwo[1] - lastTwo[0]) / lastTwo[0]) * 100) : null;
   const good = change == null ? null : m.better === "lower" ? change <= 0 : change >= 0;
 
-  const W = 720, H = 220, P = 6, bw = (W - P * 2) / n;
+  const W = phone ? 340 : 720, H = 220, P = 6, bw = (W - P * 2) / n;
+  // every how many bars gets a date; counted back from the newest so that one is always named
+  const every = phone ? Math.ceil(n / 4) : n <= 12 ? 1 : 5;
   const nice = (v) => (m.unit === "cr" ? Math.round(v) : v >= 100 ? Math.round(v) : v >= 10 ? v.toFixed(1) : v.toFixed(2));
   const empty = total === 0;
 
@@ -147,7 +155,7 @@ export default function TrendExplorer({ series = {} }) {
                     return h > 0 ? <rect key={d || "v"} x={x} y={y} width={w} height={h} rx={Math.min(4, w / 3)}
                       className="bar-fill" style={d ? { fill: DOMAIN[d].color } : undefined} /> : null;
                   })}
-                  {(n <= 12 || i % 5 === 0 || i === n - 1) && (
+                  {(n - 1 - i) % every === 0 && (
                     <text x={x + w / 2} y={H + 18} textAnchor="middle" className="axis-label">{data.labels[i]}</text>
                   )}
                 </g>

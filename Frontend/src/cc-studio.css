@@ -313,3 +313,11 @@ html[data-theme] :is(.login-page, .signup-page) .auth-topbar-back { background: 
 @media (prefers-reduced-motion: reduce) {
   .theme-switch button, .cc-root .bn-item svg { transition: none; }
 }
+
+/* ---------- new-account states and form spacing ---------- */
+html .cc-root :is(.field, .help-grid) + :is(.field-label, .help-grid) { margin-top: 14px; }
+html .cc-root .calc-mode-grid--2 + * { margin-top: 14px; }
+html .cc-root .help-form .field-hint + .btn { margin-top: 14px; }
+/* the comparison chart is a 640-unit drawing: on a phone its month names shrink to a few pixels */
+@media (max-width: 640px) { html .cc-root .compare-card .axis-label { font-size: 22px; } }
+@media (max-width: 640px) { html .cc-root .trend-card :is(.axis-label, .avg-label) { font-size: 13px; } }

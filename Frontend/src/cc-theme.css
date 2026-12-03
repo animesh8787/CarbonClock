@@ -486,7 +486,7 @@ main > * { animation: cc-page-in .42s var(--app-ease) both; }
 .cc-root .switch input:checked + .switch-track::after { transform: translateX(16px); background: var(--app-lime); }
 .cc-root .switch input:focus-visible + .switch-track { outline: 2px solid var(--app-lime); outline-offset: 2px; }
 .cc-root .trend-plot { position: relative; }
-.cc-root .trend-plot svg { width: 100%; height: auto; display: block; overflow: visible; }
+.cc-root .trend-plot > svg { width: 100%; height: auto; display: block; overflow: visible; }
 .cc-root .grid-line { stroke: rgba(205, 211, 173, .08); stroke-width: 1; }
 .cc-root .avg-line { stroke: #e8c766; stroke-width: 1.2; stroke-dasharray: 4 5; opacity: .7; }
 .cc-root .hover-line { stroke: rgba(236, 238, 223, .3); stroke-width: 1; }

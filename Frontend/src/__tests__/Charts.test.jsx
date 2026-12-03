@@ -57,6 +57,15 @@ describe("TrendExplorer", () => {
     expect(chip.getAttribute("aria-pressed")).toBe("false");
     expect(screen.getByText("5.00 kg")).toBeTruthy(); // transport only: 3 + 2
   });
+  it("on a phone draws a narrower chart with fewer dates, newest included", () => {
+    window.matchMedia = () => ({ matches: true });
+    const { container } = render(<TrendExplorer series={series} />);
+    fireEvent.click(screen.getByRole("tab", { name: /12 months/ }));
+    expect(container.querySelector(".trend-plot svg").getAttribute("viewBox")).toBe("0 0 340 246");
+    const dates = [...container.querySelectorAll(".axis-label")].map((e) => e.textContent);
+    expect(dates).toEqual(["Feb ’26", "May ’26", "Aug ’26", "Nov ’26"]);
+    delete window.matchMedia;
+  });
   it("never crashes on an empty / partial series", () => {
     render(<TrendExplorer series={{}} />);
     expect(screen.getByText(/Nothing here yet/)).toBeTruthy();
