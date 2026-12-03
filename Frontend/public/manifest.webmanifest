@@ -1,0 +1,24 @@
+{
+  "name": "CarbonClock — Time Banking × Carbon Tracking",
+  "short_name": "CarbonClock",
+  "description": "Exchange time with friends, track and verify your carbon footprint, and get AI nudges toward greener choices.",
+  "id": "/dashboard",
+  "start_url": "/dashboard?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone"],
+  "orientation": "portrait",
+  "background_color": "#323c1c",
+  "theme_color": "#2f3a1b",
+  "categories": ["lifestyle", "productivity", "education"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Scan a QR", "short_name": "Scan", "url": "/marketplace?tab=activity&scan=1", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Log activity", "short_name": "Log", "url": "/calculator", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Time Bank", "short_name": "Time Bank", "url": "/marketplace", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

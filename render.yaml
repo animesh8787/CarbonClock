@@ -1,0 +1,62 @@
+# Render "Blueprint": one click creates BOTH backend services from this repo.
+# (The React frontend is deployed separately on Vercel - see DEPLOY.md.)
+services:
+  - type: web
+    name: carbonclock-api
+    branch: main            # production deploys ONLY from main; work on other branches never goes live
+    autoDeploy: true
+    runtime: node
+    rootDir: Backend
+    plan: free
+    buildCommand: npm ci --omit=dev
+    startCommand: node server.js
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: TZ
+        value: Asia/Kolkata     # all days/weeks/months are IST
+      - key: NODE_VERSION
+        value: "22"             # the version every test ran on; Render would otherwise pick the newest Node
+      - key: NODE_ENV
+        value: production
+      - key: MONGO_URI
+        sync: false            # you paste this in the dashboard
+      - key: JWT_SECRET
+        generateValue: true    # Render creates a strong random value
+      - key: ENGINE_SHARED_SECRET
+        sync: false            # paste the SAME value in both services
+      - key: CLIENT_URL
+        sync: false            # your Vercel URL, e.g. https://carbonclock.vercel.app
+      - key: FRONTEND_URL
+        sync: false            # same Vercel URL
+      - key: BACKEND_URL
+        sync: false            # this API's own https URL (for avatar links)
+      - key: RECOMMENDATION_ENGINE_URL
+        sync: false            # the engine's Render URL
+      - key: ADMIN_EMAILS
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false
+      - key: RESEND_FROM_EMAIL
+        sync: false
+      - key: CONTACT_RECEIVER_EMAIL
+        sync: false
+
+  - type: web
+    name: carbonclock-engine
+    branch: main            # production deploys ONLY from main; work on other branches never goes live
+    autoDeploy: true
+    runtime: python
+    rootDir: engine
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python engine_server.py
+    healthCheckPath: /health
+    envVars:
+      - key: TZ
+        value: Asia/Kolkata     # all days/weeks/months are IST
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: ENGINE_SHARED_SECRET
+        sync: false
+      - key: NODE_BACKEND_URL
+        sync: false            # the API's Render URL

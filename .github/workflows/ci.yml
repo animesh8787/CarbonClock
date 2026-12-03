@@ -1,0 +1,42 @@
+# Runs every test suite on each push / pull request. A red X on GitHub means
+# "don't deploy this commit". Render and Vercel can be set to deploy only
+# after this passes (Render: "Auto-Deploy: After CI checks pass").
+name: CI
+on:
+  push:
+  pull_request:
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: Backend } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: Backend/package-lock.json }
+      - run: npm ci
+      - run: npm test                    # unit tests (no database)
+      - run: npm run test:integration    # real MongoDB replica set (in-memory)
+        env: { TZ: Asia/Kolkata }
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: Frontend } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: Frontend/package-lock.json }
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+        env: { VITE_API_URL: https://example.invalid/api/v1 }
+
+  engine:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: engine } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install -r requirements-dev.txt
+      - run: python -m pytest -q

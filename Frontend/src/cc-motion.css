@@ -1,0 +1,122 @@
+/* ==========================================================================
+   cc-motion.css — POINT 5: motion and engagement
+   Dashboard welcome band (greeting, streak, today, everyday comparison,
+   weekly goal ring), milestone celebration, sliding tab highlight, cards
+   rising in on scroll, credits pill tick, button press. Every animation is
+   switched off for "reduce motion".
+   ========================================================================== */
+
+/* ---------- dashboard welcome band ---------- */
+.cc-root .dash-hero { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(300px, 1fr); gap: 24px; align-items: center; margin: 6px 0 22px; }
+.cc-root .dash-hero-main { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.cc-root .dash-hero-id { display: flex; align-items: center; gap: 18px; }
+.cc-root .dash-avatar { width: 76px; height: 76px; border-radius: 50%; flex-shrink: 0; display: grid; place-items: center; overflow: hidden;
+  font-size: 1.9rem; font-weight: 800; color: #17200c; background: linear-gradient(140deg, #d6ebb0, #a8dc5c);
+  box-shadow: 0 0 0 4px var(--app-bg-0), 0 0 0 6px rgba(168, 220, 92, .45), 0 16px 34px -14px rgba(0, 0, 0, .8); }
+.cc-root .dash-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.cc-root .dash-greeting { margin: 0 0 2px; font-size: .95rem; color: var(--app-muted); font-weight: 600; }
+.cc-root .dash-name { margin: 0; text-align: left; font-size: clamp(1.7rem, 3.2vw, 2.4rem); }
+.cc-root .dash-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.cc-root .dash-chips .chip { display: inline-flex; align-items: center; gap: 6px; cursor: default; }
+.cc-root .dash-streak { color: #f2c27a; border-color: rgba(226, 178, 92, .4); background: rgba(226, 178, 92, .1); }
+.cc-root .dash-streak svg { color: #f0a85a; }
+.cc-root .dash-today { margin: 0; color: var(--app-ink-2); font-size: .92rem; }
+.cc-root .dash-equal { margin: 0; display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: .9rem; color: var(--app-muted);
+  padding: 10px 14px; border-radius: 14px; background: var(--app-surface); border: 1px solid var(--app-line); width: fit-content; max-width: 100%; }
+.cc-root .dash-equal strong { color: var(--app-ink); }
+.cc-root .dash-equal svg { color: var(--app-lime); }
+.cc-root .dash-goal { display: flex; align-items: center; gap: 20px; padding: 20px 22px;
+  background: linear-gradient(180deg, rgba(46, 56, 37, .82), rgba(40, 49, 31, .82)) !important; backdrop-filter: blur(6px); }
+.cc-root .goal-ring { position: relative; width: 116px; height: 116px; flex-shrink: 0; }
+.cc-root .goal-ring svg { width: 100%; height: 100%; overflow: visible; }
+.cc-root .goal-ring .ring-fg { stroke: var(--app-lime); }
+.cc-root .goal-pip { fill: var(--app-bg-0); stroke: var(--app-line-2); stroke-width: 1.5; }
+.cc-root .goal-pip.is-on { fill: var(--app-lime); stroke: var(--app-lime); }
+.cc-root .goal-ring > div { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
+.cc-root .goal-ring strong { font-size: 2.1rem; font-weight: 800; color: var(--app-ink); line-height: 1; }
+.cc-root .goal-ring span { font-size: .78rem; color: var(--app-muted); }
+.cc-root .dash-goal-copy { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.cc-root .dash-goal-hint { margin: 0; font-size: .86rem; color: var(--app-ink-2); line-height: 1.45; }
+@media (max-width: 900px) {
+  .cc-root .dash-hero { grid-template-columns: 1fr; }
+  .cc-root .dash-hero-id { gap: 14px; }
+  .cc-root .dash-avatar { width: 60px; height: 60px; font-size: 1.5rem; }
+  .cc-root .dash-goal { padding: 16px; gap: 16px; }
+  .cc-root .goal-ring { width: 96px; height: 96px; }
+}
+
+/* ---------- milestone celebration ---------- */
+.cc-root .celebrate { position: relative; overflow: hidden; text-align: center; max-width: 420px; padding: 34px 28px 26px; }
+.cc-root .celebrate h3 { margin: 14px 0 8px; font-size: 1.35rem; color: var(--app-ink); }
+.cc-root .celebrate p { margin: 0 0 20px; color: var(--app-ink-2); font-size: .92rem; line-height: 1.55; }
+.cc-root .celebrate-icon { display: inline-grid; place-items: center; width: 76px; height: 76px; border-radius: 24px; color: #17200c;
+  background: linear-gradient(140deg, #f6e1a6, #e2b25c); box-shadow: 0 16px 40px -14px rgba(226, 178, 92, .8); }
+.cc-root .confetti { position: absolute; inset: 0; pointer-events: none; }
+.cc-root .confetti i { position: absolute; top: -12px; left: calc(var(--i) * 4.6% + 2%); width: 8px; height: 12px; border-radius: 2px;
+  background: hsl(calc(70 + var(--i) * 17), 62%, 64%); opacity: 0; }
+
+/* ---------- sliding tab highlight ---------- */
+.cc-root .has-glider { position: relative; isolation: isolate; }
+.cc-root .tab-glider { position: absolute; left: 0; top: 0; z-index: -1; border-radius: 999px; pointer-events: none; opacity: 0; }
+.cc-root .tab-row.has-glider .tab-glider { background: var(--sec-soft, #d6ebb0); box-shadow: 0 8px 22px -14px var(--sec, #a8dc5c); }
+.cc-root .seg.has-glider .tab-glider { background: var(--app-lime); border-radius: 10px; box-shadow: 0 4px 14px -6px rgba(185, 212, 106, .6); }
+/* the selected tab keeps its own solid colour (readable even if the glider
+   never draws); it fills in just as the glider arrives, so the slide shows */
+.cc-root .has-glider > :is(.tab, .seg-btn) { transition: background-color 0s, color .15s, box-shadow 0s; }
+.cc-root .has-glider > .is-active { transition: background-color .12s .34s, color .12s .2s, box-shadow .12s .34s; }
+.cc-root .tab-glider.is-ready { transition: transform .42s cubic-bezier(.34, 1.2, .5, 1), width .42s cubic-bezier(.34, 1.2, .5, 1), height .3s, opacity .2s; }
+
+/* ---------- cards rise in on scroll (only those below the fold) ---------- */
+.cc-root .will-reveal { opacity: 0; translate: 0 18px; transition: opacity .6s var(--app-ease, ease), translate .7s cubic-bezier(.2, .8, .2, 1); }
+.cc-root .will-reveal.is-revealed { opacity: 1; translate: 0 0; }
+
+/* ---------- credits pill tick ---------- */
+.cc-root .nav-credit-pill { position: relative; }
+.cc-root .credit-float { position: absolute; right: 10px; top: -4px; font-size: .8rem; font-weight: 800; pointer-events: none; opacity: 0; }
+.cc-root .credit-float.is-up { color: var(--brass, #e2b25c); }
+.cc-root .credit-float.is-down { color: var(--app-muted); }
+
+/* ---------- presses ---------- */
+.cc-root .btn:active:not(:disabled), .cc-root .qa-btn:active, .cc-root .tab:active { transform: scale(.97); }
+
+/* ---------- empty states feel alive, not broken ---------- */
+.cc-root .empty-state { border-style: dashed; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .cc-root .dash-hero-main > * { animation: cc-rise .6s cubic-bezier(.2, .8, .2, 1) backwards; }
+  .cc-root .dash-hero-main > :nth-child(2) { animation-delay: .08s; }
+  .cc-root .dash-hero-main > :nth-child(3) { animation-delay: .16s; }
+  .cc-root .dash-hero-main > :nth-child(4) { animation-delay: .24s; }
+  .cc-root .dash-goal { animation: cc-rise .7s .12s cubic-bezier(.2, .8, .2, 1) backwards; }
+  .cc-root .dash-equal { animation: cc-fade-swap .5s ease backwards; }
+  .cc-root .goal-pip.is-on { animation: cc-pip .5s cubic-bezier(.34, 1.6, .5, 1) backwards; }
+  .cc-root .dash-streak svg { animation: cc-flicker 2.6s ease-in-out infinite; transform-origin: 50% 90%; }
+  .cc-root .goal-ring .ring-fg, .cc-root .unlock-ring .ring-fg, .cc-root .insight-ring .ring-fg { animation: cc-ring-draw 1.1s .2s cubic-bezier(.2, .8, .2, 1) backwards; }
+  .cc-root .tier-bar span { animation: cc-bar-grow 1s .2s cubic-bezier(.2, .8, .2, 1) backwards; transform-origin: left; }
+  .cc-root .today-stack span { animation: cc-bar-grow .9s cubic-bezier(.2, .8, .2, 1) backwards; transform-origin: left; }
+
+  .cc-root .celebrate { animation: cc-pop .55s cubic-bezier(.34, 1.5, .5, 1) both; }
+  .cc-root .celebrate-icon { animation: cc-pop .7s .1s cubic-bezier(.34, 1.8, .5, 1) both; }
+  .cc-root .confetti i { animation: cc-confetti 1.8s calc(var(--i) * 45ms) cubic-bezier(.2, .6, .4, 1) forwards; }
+
+  .cc-root .credit-float { animation: cc-credit-float 1.7s ease-out forwards; }
+  .cc-root .nav-credit-pill.is-ticking { animation: cc-tick .5s cubic-bezier(.34, 1.6, .5, 1); }
+
+  .cc-root .empty-state-icon { animation: cc-float 4s ease-in-out infinite; }
+}
+
+@keyframes cc-rise { from { opacity: 0; translate: 0 14px; } }
+@keyframes cc-fade-swap { from { opacity: 0; translate: 0 6px; } }
+@keyframes cc-pip { from { r: 0; } }
+@keyframes cc-flicker { 0%, 100% { transform: scale(1) rotate(0); } 40% { transform: scale(1.12) rotate(-5deg); } 70% { transform: scale(.96) rotate(4deg); } }
+@keyframes cc-ring-draw { from { stroke-dasharray: 0 100; } }
+@keyframes cc-bar-grow { from { transform: scaleX(0); } }
+@keyframes cc-pop { from { opacity: 0; transform: scale(.82); } }
+@keyframes cc-confetti {
+  0% { opacity: 0; transform: translateY(0) rotate(0); }
+  10% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(330px) translateX(calc((var(--i) - 11) * 6px)) rotate(calc(var(--i) * 70deg)); }
+}
+@keyframes cc-credit-float { 0% { opacity: 0; transform: translateY(6px); } 15% { opacity: 1; } 100% { opacity: 0; transform: translateY(-26px); } }
+@keyframes cc-tick { 50% { transform: scale(1.08); } }
+@keyframes cc-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }

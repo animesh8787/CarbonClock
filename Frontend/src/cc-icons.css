@@ -1,0 +1,75 @@
+/* ==========================================================================
+   cc-icons.css — POINT 4: icons
+   1. Two-tone tiles: every icon tile takes its section's colour, with a soft
+      tinted fill behind the line icon (duotone), instead of one lime for all.
+   2. India-specific icons (IndiaIcons.jsx) get the same treatment.
+   3. Small, meaningful icon motion: the leaf grows when you log, the
+      hourglass turns on Time Bank actions, the scan icon breathes while it is
+      the next thing to do, arrows nudge. All off for "reduce motion".
+   ========================================================================== */
+
+/* ---------- 1. two-tone tiles ---------- */
+.cc-root .ic-tile {
+  color: var(--sec, var(--app-lime));
+  background:
+    radial-gradient(120% 120% at 25% 15%, color-mix(in srgb, var(--sec, #a8dc5c) 26%, transparent), transparent 62%),
+    color-mix(in srgb, var(--sec, #a8dc5c) 7%, var(--app-card-2, #2e3825));
+  border: 1px solid color-mix(in srgb, var(--sec, #a8dc5c) 30%, transparent);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .06) inset, 0 8px 18px -12px color-mix(in srgb, var(--sec, #a8dc5c) 60%, transparent);
+}
+/* duotone: closed shapes get a faint fill of the same colour */
+.cc-root .ic-tile svg :is(circle, rect, ellipse, polygon),
+.cc-root .calc-mode-icon svg :is(circle, rect, ellipse, polygon),
+.cc-root .ic-tile .cc-india-icon path, .cc-root .calc-mode-icon .cc-india-icon path { fill: currentColor; fill-opacity: .16; }
+.cc-root .ic-tile [data-icon="power"] *, .cc-root .ic-tile [data-icon="check"] *, .cc-root .ic-tile [data-icon="plus"] *,
+.cc-root .ic-tile .cc-india-icon path:only-of-type { fill: none; }
+/* time things are brass wherever they appear */
+.cc-root .ic-tile:has([data-icon="hourglass"]), .cc-root .ic-tile:has([data-icon="clock"]), .cc-root .ic-tile:has([data-icon="timer"]),
+.cc-root .ic-tile:has([data-icon="wallet"]), .cc-root .ic-tile:has([data-icon="handshake"]) { --sec: var(--brass, #e2b25c); }
+.cc-root .statement-icon { --sec: var(--brass, #e2b25c); }
+
+/* transport / cooking mode tiles */
+.cc-root .calc-mode-icon {
+  background: radial-gradient(120% 120% at 30% 20%, rgba(168, 220, 92, .14), transparent 60%), var(--app-surface-2);
+}
+.cc-root .calc-mode-btn:hover .calc-mode-icon { color: var(--sec, var(--app-lime)); transform: translateY(-2px) rotate(-4deg); }
+.cc-root .calc-mode-btn.is-active .calc-mode-icon { background: var(--sec, var(--app-lime)); border-color: var(--sec, var(--app-lime)); }
+.cc-root .calc-mode-btn.is-active .calc-mode-icon svg :is(circle, rect, ellipse, polygon),
+.cc-root .calc-mode-btn.is-active .calc-mode-icon .cc-india-icon path { fill-opacity: 0; }
+
+/* ---------- 3. icon motion ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .cc-root .ic, .cc-root .cc-india-icon { transition: transform .45s cubic-bezier(.34, 1.4, .5, 1); }
+
+  /* the leaf grows when an entry is logged (calculator confirmation) */
+  .cc-root .logged-check svg { animation: cc-leaf-grow .8s cubic-bezier(.34, 1.5, .5, 1) both; transform-origin: 30% 90%; }
+  @keyframes cc-leaf-grow { 0% { transform: scale(.1) rotate(-50deg); opacity: 0; } 60% { opacity: 1; } 100% { transform: none; } }
+
+  /* hourglass turns over on Time Bank actions; clocks tick round */
+  .cc-root :is(.btn, .tab, .qa-btn, .sheet-item, .bn-item, a):hover [data-icon="hourglass"] { transform: rotate(180deg); }
+  .cc-root :is(.btn, .tab, .qa-btn, a):hover :is([data-icon="clock"], [data-icon="timer"]) { transform: rotate(360deg); }
+  .cc-root :is(.btn, .tab, .qa-btn):hover [data-icon="handshake"] { transform: translateY(-1px) rotate(-8deg); }
+
+  /* AI sparkle twinkles, leaf sways, arrows nudge */
+  .cc-root :is(.btn, .tab, .qa-btn, a):hover [data-icon="insights"] { transform: rotate(18deg) scale(1.12); }
+  .cc-root :is(.btn, .tab, .qa-btn, a):hover [data-icon="leaf"] { transform: rotate(-12deg); }
+  .cc-root :is(.btn, a):hover :is([data-icon="up"]) { transform: translate(2px, -2px); }
+  .cc-root .qa-btn:hover [data-icon="plus"] { transform: rotate(90deg); }
+  .cc-root .qa-btn:hover [data-icon="hand"] { transform: rotate(-14deg); }
+
+  /* the scan button breathes: it's the thing you do next on a phone */
+  .cc-root .bn-scan { position: relative; }
+  .cc-root .bn-scan::after { content: ""; position: absolute; inset: -4px; border-radius: inherit; pointer-events: none;
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--sec, #a8dc5c) 55%, transparent); animation: cc-scan-breathe 3.2s ease-out infinite; }
+  @keyframes cc-scan-breathe { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--sec, #a8dc5c) 50%, transparent); } 70%, 100% { box-shadow: 0 0 0 14px transparent; } }
+  .cc-root .nav-icon-btn:hover [data-icon], .cc-root .nav-icon-btn:hover svg { transform: scale(1.12); }
+
+  /* the QR on a verified session: a soft frame pulses while it waits to be scanned */
+  .cc-root .proof-qr { position: relative; }
+  .cc-root .proof-qr::before { content: ""; position: absolute; inset: -6px; border-radius: 22px; pointer-events: none;
+    border: 2px solid color-mix(in srgb, var(--sec, #a8dc5c) 45%, transparent); animation: cc-qr-wait 2.4s ease-in-out infinite; }
+  @keyframes cc-qr-wait { 0%, 100% { opacity: .25; transform: scale(.985); } 50% { opacity: 1; transform: scale(1.01); } }
+
+  /* tiles lift their icon a touch when their card is hovered */
+  .cc-root :is(.tile, .stat-card, .insight-card, .row):hover .ic-tile { transform: translateY(-2px); }
+}

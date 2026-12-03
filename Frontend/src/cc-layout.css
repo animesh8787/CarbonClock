@@ -1,0 +1,147 @@
+/* ==========================================================================
+   cc-layout.css — POINT 2: pages that were half-empty on wide screens.
+   Profile, Circles, Calculator side column, Post-a-service preview,
+   AI Insights band + grid. Every layout collapses to one column on phones.
+   ========================================================================== */
+
+/* shared bits */
+.cc-root .text-link { display: inline-flex; align-items: center; gap: 4px; font-size: .8rem; font-weight: 700; color: var(--app-lime); text-decoration: none; }
+.cc-root .text-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.cc-root .panel-head-row { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.cc-root .ring-bg { fill: none; stroke: var(--app-surface-3); stroke-width: 9; }
+.cc-root .ring-fg { fill: none; stroke: var(--sec, var(--app-lime)); stroke-width: 9; stroke-linecap: round; transform: rotate(-90deg); transform-origin: 50% 50%;
+  transition: stroke-dasharray .9s var(--app-ease, ease); filter: drop-shadow(0 0 6px color-mix(in srgb, var(--sec, #b9d46a) 45%, transparent)); }
+
+/* ---------------- Profile ---------------- */
+.cc-root .profile-layout { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+.cc-root .profile-id { display: flex; flex-direction: column; gap: 22px; }
+.cc-root .profile-id-top { display: flex; gap: 20px; align-items: center; }
+.cc-root .profile-avatar { width: 96px; height: 96px; font-size: 2.2rem; flex-shrink: 0; box-shadow: 0 0 0 4px var(--app-bg-0), 0 0 0 6px color-mix(in srgb, var(--app-lime) 45%, transparent), 0 18px 40px -16px rgba(0,0,0,.8); }
+.cc-root .profile-id-name h2 { margin: 0; font-size: 1.45rem; font-weight: 800; letter-spacing: -.01em; color: var(--app-ink); }
+.cc-root .profile-id-name p { margin: 2px 0 10px; color: var(--app-muted); font-size: .86rem; word-break: break-all; }
+.cc-root .profile-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.cc-root .profile-chips .chip { display: inline-flex; align-items: center; gap: 5px; font-size: .72rem; padding: 5px 10px; cursor: default; }
+.cc-root .profile-avatar-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: -8px; }
+.cc-root .profile-avatar-actions .btn { display: inline-flex; align-items: center; gap: 6px; }
+.cc-root .profile-avatar-actions .field-hint { margin: 0; }
+
+.cc-root .tier-track { padding: 16px 18px; border-radius: var(--app-r-md); background: var(--app-surface); border: 1px solid var(--app-line); }
+.cc-root .tier-track-head { display: flex; justify-content: space-between; font-size: .84rem; color: var(--app-ink-2); margin-bottom: 10px; }
+.cc-root .tier-track-head strong { color: var(--app-ink); }
+.cc-root .tier-bar { height: 8px; border-radius: 99px; background: var(--app-bg-0); overflow: hidden; }
+.cc-root .tier-bar span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--app-olive-400), var(--app-lime)); transition: width .9s var(--app-ease, ease); }
+.cc-root .tier-steps { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); margin: 12px 0 0; padding: 0; }
+.cc-root .tier-steps li { display: flex; flex-direction: column; align-items: center; gap: 5px; text-align: center; }
+.cc-root .tier-steps small { font-size: .64rem; color: var(--app-muted); line-height: 1.2; }
+.cc-root .tier-dot { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--app-line-2); background: var(--app-bg-0); }
+.cc-root .tier-steps li.is-done .tier-dot { background: var(--app-olive-300); border-color: var(--app-olive-300); }
+.cc-root .tier-steps li.is-now .tier-dot { background: var(--app-lime); border-color: var(--app-lime); box-shadow: 0 0 0 4px color-mix(in srgb, var(--app-lime) 25%, transparent); }
+.cc-root .tier-steps li.is-now small { color: var(--app-ink); font-weight: 700; }
+
+.cc-root .profile-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.cc-root .profile-stat { display: flex; flex-direction: column; gap: 4px; padding: 14px 12px; border-radius: var(--app-r-md); background: var(--app-surface); border: 1px solid var(--app-line); }
+.cc-root .profile-stat strong { font-size: 1.3rem; font-weight: 800; color: var(--app-ink); margin-top: 6px; }
+.cc-root .profile-stat strong em { font-style: normal; font-size: .72rem; color: var(--app-muted); margin-left: 3px; font-weight: 600; }
+.cc-root .profile-stat > span { font-size: .7rem; color: var(--app-muted); letter-spacing: .04em; }
+
+.cc-root .profile-recent-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.cc-root .profile-recent ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.cc-root .profile-recent li { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 12px; background: var(--app-surface); }
+.cc-root .profile-recent-name { flex: 1; min-width: 0; font-size: .86rem; color: var(--app-ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cc-root .profile-recent-name::first-letter { text-transform: uppercase; }
+.cc-root .profile-recent-kg { font-size: .8rem; font-weight: 700; color: var(--app-ink); }
+
+.cc-root .profile-settings { display: flex; flex-direction: column; gap: 20px; }
+.cc-root .profile-links { display: flex; flex-direction: column; gap: 4px; padding: 10px; }
+.cc-root .profile-link { display: flex; align-items: center; gap: 12px; padding: 10px; border-radius: 12px; color: var(--app-ink-2); text-decoration: none; font-weight: 600; font-size: .9rem; transition: background .2s; }
+.cc-root .profile-link > span:not(.ic-tile) { flex: 1; }
+.cc-root .profile-link > .ic-tile { flex: none; }
+.cc-root .profile-link:hover { background: var(--app-surface-2); color: var(--app-ink); }
+
+/* ---------------- Circles ---------------- */
+.cc-root .circles-layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 24px; align-items: start; }
+.cc-root .circles-main { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.cc-root .circles-main .tile-grid { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+.cc-root .circles-side { position: sticky; top: 100px; display: flex; flex-direction: column; gap: 18px; }
+.cc-root .circle-glance-name { margin: 4px 0 14px; font-size: 1.15rem; font-weight: 800; color: var(--app-ink); }
+.cc-root .unlock-ring, .cc-root .insight-ring { position: relative; width: 132px; height: 132px; margin: 0 auto 10px; }
+.cc-root .unlock-ring svg, .cc-root .insight-ring svg { width: 100%; height: 100%; }
+.cc-root .unlock-ring > div, .cc-root .insight-ring > div { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
+.cc-root .unlock-ring strong, .cc-root .insight-ring strong { font-size: 2rem; font-weight: 800; color: var(--app-ink); line-height: 1; }
+.cc-root .unlock-ring span, .cc-root .insight-ring span { font-size: .72rem; color: var(--app-muted); margin-top: 4px; }
+.cc-root .glance-members { list-style: none; margin: 0 0 16px; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.cc-root .glance-members li { display: flex; align-items: center; gap: 10px; font-size: .88rem; color: var(--app-ink-2); }
+.cc-root .glance-members .circle-avatar { margin: 0; }
+.cc-root .circle-glance .btn { display: inline-flex; justify-content: center; align-items: center; gap: 6px; }
+.cc-root .how-circles ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.cc-root .how-circles li { display: flex; gap: 12px; align-items: flex-start; }
+.cc-root .how-circles li div { display: flex; flex-direction: column; gap: 2px; }
+.cc-root .how-circles strong { font-size: .88rem; color: var(--app-ink); }
+.cc-root .how-circles span { font-size: .78rem; color: var(--app-muted); line-height: 1.45; }
+
+/* ---------------- Calculator: right column ---------------- */
+.cc-root .calc-side { align-self: stretch; display: flex; flex-direction: column; gap: 18px; }
+/* the live estimate keeps following you down the long form; the "today" card
+   below it scrolls normally and slides under it */
+.cc-root .calc-side .calc-readout { position: sticky; top: 100px; z-index: 2; }
+.cc-root .today-panel { padding: 20px 22px; }
+.cc-root .today-panel-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
+.cc-root .today-panel-head strong { font-size: 1.2rem; color: var(--app-ink); }
+.cc-root .today-stack { display: flex; gap: 3px; height: 12px; border-radius: 99px; overflow: hidden; margin-bottom: 12px; }
+.cc-root .today-stack span { min-width: 6px; transition: flex-grow .8s var(--app-ease, ease); }
+.cc-root .today-legend { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; }
+.cc-root .today-legend li { display: flex; align-items: center; gap: 7px; font-size: .8rem; color: var(--app-ink-2); }
+.cc-root .today-legend li strong { margin-left: auto; color: var(--app-ink); font-weight: 700; }
+.cc-root .today-legend i { width: 9px; height: 9px; border-radius: 3px; flex-shrink: 0; }
+.cc-root .dom-transportation { background: #9ccf6e; }
+.cc-root .dom-electricity { background: #e6c35a; }
+.cc-root .dom-cooking_fuel { background: #e0936a; }
+.cc-root .dom-food { background: #7cc4b8; }
+.cc-root .dom-consumption { background: #b49be0; }
+.cc-root .today-latest ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.cc-root .today-latest li { display: grid; grid-template-columns: auto 1fr auto; grid-template-rows: auto auto; column-gap: 10px; align-items: center; padding: 8px 10px; border-radius: 12px; background: var(--app-surface); }
+.cc-root .today-latest li > :first-child { grid-row: span 2; }
+.cc-root .today-latest li span { font-size: .84rem; color: var(--app-ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cc-root .today-latest li span::first-letter { text-transform: uppercase; }
+.cc-root .today-latest li strong { grid-row: span 2; font-size: .82rem; color: var(--app-ink); }
+.cc-root .today-latest li em { font-style: normal; font-size: .7rem; color: var(--app-muted); grid-column: 2; }
+
+/* ---------------- Time Bank: post a service ---------------- */
+.cc-root .post-layout { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+.cc-root .post-preview { position: sticky; top: 100px; }
+.cc-root .post-preview .tile { pointer-events: none; }
+.cc-root .post-preview .tile-title { overflow-wrap: anywhere; }
+.cc-root .post-preview .match-reason { display: flex; align-items: center; gap: 6px; }
+.cc-root .post-tips { list-style: none; padding: 0; margin: 14px 0 0; display: flex; flex-direction: column; gap: 8px; }
+.cc-root .post-tips li { display: flex; gap: 8px; align-items: flex-start; font-size: .8rem; color: var(--app-muted); line-height: 1.45; }
+.cc-root .post-tips svg { color: var(--app-lime); flex-shrink: 0; margin-top: 2px; }
+
+/* ---------------- AI Insights ---------------- */
+.cc-root .insight-band { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 28px; align-items: center; padding: 22px 28px; }
+.cc-root .insight-band .insight-ring { margin: 0; width: 120px; height: 120px; }
+.cc-root .insight-band .insight-ring strong { font-size: 1.6rem; }
+.cc-root .insight-band-value { margin: 6px 0; font-size: 2.2rem; font-weight: 800; color: var(--app-ink); letter-spacing: -.02em; line-height: 1.05; }
+.cc-root .insight-band-value em { font-style: normal; font-size: .9rem; font-weight: 600; color: var(--app-muted); letter-spacing: 0; }
+.cc-root .insight-band-side { display: flex; flex-direction: column; gap: 10px; padding-left: 26px; border-left: 1px solid var(--app-line); min-width: 210px; }
+.cc-root .insight-band-side div { display: flex; justify-content: space-between; gap: 16px; font-size: .82rem; color: var(--app-muted); }
+.cc-root .insight-band-side strong { color: var(--app-ink); }
+.cc-root .insights-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
+.cc-root .insights-grid .insight-card { height: 100%; margin: 0; }
+
+/* ---------------- narrower screens ---------------- */
+@media (max-width: 1100px) {
+  .cc-root .profile-stats { grid-template-columns: repeat(2, 1fr); }
+  .cc-root .insight-band { grid-template-columns: auto minmax(0, 1fr); }
+  .cc-root .insight-band-side { grid-column: 1 / -1; padding-left: 0; border-left: 0; border-top: 1px solid var(--app-line); padding-top: 14px; flex-direction: row; flex-wrap: wrap; }
+}
+@media (max-width: 940px) {
+  .cc-root .profile-layout, .cc-root .circles-layout, .cc-root .post-layout, .cc-root .insights-grid { grid-template-columns: 1fr; }
+  .cc-root .circles-side, .cc-root .post-preview, .cc-root .calc-side .calc-readout { position: static; }
+}
+@media (max-width: 560px) {
+  .cc-root .profile-id-top { flex-direction: column; text-align: center; }
+  .cc-root .profile-chips { justify-content: center; }
+  .cc-root .insight-band { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+  .cc-root .insight-band-side { width: 100%; flex-direction: column; }
+  .cc-root .today-legend { grid-template-columns: 1fr; }
+}

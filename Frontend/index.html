@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>CarbonClock — Time Banking × Carbon Tracking</title>
+    <meta name="description" content="CarbonClock: exchange time with friends, track your carbon footprint, and get gentle AI nudges toward greener choices." />
+    <meta name="theme-color" content="#2f3a1b" />
+    <!-- Installable web app (PWA) -->
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="64x64" href="/icons/favicon-64.png" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="CarbonClock" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,400..800;1,400&family=Noto+Sans+Devanagari:wght@400..800&family=Noto+Sans+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <!-- styles.css and cc-app.css are imported via ES imports in main.jsx (Vite-idiomatic) - not linked here to avoid double-loading -->
+</head>
+<body>
+    <div id="root"></div>
+
+    <!-- For ionicons -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <!-- For remix-icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.css" integrity="sha512-kJlvECunwXftkPwyvHbclArO8wszgBGisiLeuDFwNM8ws+wKIw0sv1os3ClWZOcrEB2eRXULYUsm8OVRGJKwGA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    
+    <!-- If you are wrapping up your App inside main.jsx then src would be main.jsx (not app.jsx) -->
+    <script type="module" src="./src/main.jsx"></script>
+</body>
+</html>

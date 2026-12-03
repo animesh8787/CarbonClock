@@ -1,0 +1,164 @@
+/* ==========================================================================
+   cc-fixes.css — POINT 1: things that were visibly broken (28 Nov review).
+   Loaded after every other stylesheet. Each block names the screen it fixes.
+   Landing-page rules are scoped to .header-div so nothing else there moves.
+   ========================================================================== */
+
+/* ---------- 1. One page width everywhere --------------------------------
+   Dashboard and Profile used a 1080px column while the top bar's content is
+   ~1150px, so the credits / avatar / sign-out spilled out of the bar by 60px.
+   Every app page now shares the 1240px column. */
+.cc-root .page { max-width: 1240px; }
+
+/* ---------- 2. Top bar --------------------------------------------------- */
+/* a generic `nav` rule (gap 20px, padding, own background) was also hitting
+   the pill bar: that was the empty dark gap after the round logo */
+.cc-root .app-topbar .pill-nav { gap: 0; padding: 0; border: 0; box-shadow: none; background: transparent !important;
+  backdrop-filter: none; -webkit-backdrop-filter: none; }
+.cc-root .app-topbar .pill-logo { margin-right: 6px; }
+.cc-root .app-topbar-right { flex-shrink: 0; gap: 8px; padding-right: 2px; }
+.cc-root .app-topbar .pill-nav-container { min-width: 0; flex-shrink: 1; }
+/* sign-out icon was sitting a few px high: centre it like the avatar */
+.cc-root .nav-logout { display: grid; place-items: center; padding: 0; line-height: 0; }
+.cc-root .nav-logout svg { display: block; }
+.cc-root .nav-icon-btn { display: grid; place-items: center; }
+/* active tab: a filled tab instead of a dot drawn over the letters */
+.cc-root .app-topbar .pill.is-active { background: var(--app-olive-200, #cdd3ad); }
+.cc-root .app-topbar .pill.is-active .pill-label { color: #1b250b; }
+.cc-root .app-topbar .pill.is-active::after { display: none; }
+/* 1024–1180px laptops: drop the word "credits" (the number + dot stay, and
+   the tooltip says what it is) and tighten spacing so nothing leaves the bar */
+@media (max-width: 1180px) {
+  .cc-root .nav-credit-unit { display: none; }
+  .cc-root .app-topbar { gap: 8px; }
+  .cc-root .app-topbar .pill-nav { --pill-pad-x: 9px; --pill-gap: 2px; }
+}
+@media (max-width: 1060px) {
+  .cc-root .app-topbar .pill { font-size: 11.5px; }
+  .cc-root .app-topbar .pill-nav { --pill-pad-x: 7px; }
+  .cc-root .app-topbar .pill-logo { width: 40px; height: 40px; }
+}
+
+/* ---------- 3. Toasts sit under the bar, never over credits / avatar ----- */
+:root:has(.cc-root .app-topbar) { --toast-top: 92px; }
+@media (max-width: 900px) { :root:has(.cc-root .app-topbar) { --toast-top: calc(68px + env(safe-area-inset-top)); } }
+
+/* ---------- 4. Pop-up boxes open in the middle of the screen -------------
+   The page entrance animation kept an (identity) transform on <main>, which
+   made every position:fixed pop-up inside it position relative to the page
+   instead of the screen: "Request this" opened 200px above the viewport.
+   The animation now releases the transform when it finishes. */
+.cc-root .page > *, .cc-root .app-main, .cc-root main > * { animation-fill-mode: backwards !important; }
+
+/* ---------- 5. Calculator "Logged ✓" overlay was see-through ------------- */
+.cc-root .logged-burst {
+  background:
+    radial-gradient(circle at 50% 40%, rgba(185, 212, 106, .20), transparent 62%),
+    var(--app-card, #252f18) !important;
+  border-radius: inherit;
+}
+
+/* ---------- 6. Feedback button --------------------------------------------
+   Laptop: a compact round button that grows to show its label on hover, so it
+   no longer covers the Time Bank side panel. Phone: hidden — "Feedback" is in
+   the More menu instead, so it never covers a form field. */
+.cc-root .feedback-fab { width: 48px; height: 48px; padding: 0 !important; justify-content: center; gap: 0;
+  overflow: hidden; white-space: nowrap; transition: width .35s var(--app-ease, ease), gap .35s, transform .3s; }
+.cc-root .feedback-fab .fab-label { max-width: 0; opacity: 0; transition: max-width .35s, opacity .2s; }
+@media (hover: hover) {
+  .cc-root .feedback-fab:hover, .cc-root .feedback-fab:focus-visible { width: 132px; gap: 6px; }
+  .cc-root .feedback-fab:hover .fab-label, .cc-root .feedback-fab:focus-visible .fab-label { max-width: 90px; opacity: 1; }
+}
+@media (max-width: 900px) { .cc-root .feedback-fab { display: none !important; } }
+
+/* ---------- 7. Phone: the bottom menu no longer hides the last field ----- */
+@media (max-width: 900px) {
+  .cc-root .page { padding-bottom: calc(var(--bn-h, 64px) + 56px + env(safe-area-inset-bottom)) !important; }
+  .cc-root .app-footer { margin-bottom: 8px; }
+}
+
+/* ---------- 8. Dashboard strip: numbers never run into the wave ---------- */
+.cc-root .pulse-banner { min-height: 160px; align-items: flex-start; }
+.cc-root .pulse-svg { top: auto; bottom: 0; height: 62%; }
+.cc-root .pulse-stats { padding: 24px 24px 64px; }
+.cc-root .pulse-stat-label { text-shadow: 0 1px 8px rgba(10, 14, 6, .9); }
+
+/* ---------- 9. Row titles keep the user's own capitalisation -------------
+   "Help setting up Excel for my project" was shown as "Help Setting Up Excel
+   For My Project". Only the first letter is raised. */
+.cc-root .row-title { text-transform: none; }
+.cc-root .row-title::first-letter { text-transform: uppercase; }
+
+/* ---------- 10. Circle card footer: "4 more to unlock" was cut off -------- */
+.cc-root .tile-meta:has(.member-meter) { flex-wrap: wrap; row-gap: 8px; }
+.cc-root .tile-meta:has(.member-meter) .member-meter { order: 3; flex-basis: 100%; }
+
+/* ---------- 11. Chart legend: a hidden friend looks "off", not broken ---- */
+.cc-root .legend-chip.is-off { opacity: 1; color: var(--app-muted); border-style: dashed; }
+.cc-root .legend-chip.is-off i { background: transparent !important; box-shadow: inset 0 0 0 1.5px currentColor; }
+
+/* ---------- 12. Sign-up / sign-in / email pages --------------------------- */
+/* one brand mark, not three: the small corner logo + name is dropped, the
+   centred emblem and title stay; "Back" still leads home */
+.auth-topbar .auth-topbar-brand { visibility: hidden; }
+/* "Show" no longer sits on top of the placeholder; lock icon stays visible */
+.input-wrapper:has(.password-toggle) .form-input { padding-right: 68px; }
+.input-wrapper .input-icon { z-index: 2; pointer-events: none; }
+/* links in the white cards use the brand green, not browser blue */
+.login-link, .signup-card a:not(.btn), .login-card a:not(.btn) { color: #4f6b1a; font-weight: 700; text-underline-offset: 3px; }
+.login-link:hover { color: #2f4410; }
+
+/* ---------- 13. Landing page header (subtle) ------------------------------
+   "Sign in" wrapped onto its own row under the logo, and "Start Tracking"
+   showed a link underline. The two actions now sit together on the right. */
+.header-div .header-actions { display: flex; align-items: center; gap: 14px; flex-shrink: 0; }
+.header-div a.cc-btn, .header-div a.cc-btn:hover, .header-div .remove-line { text-decoration: none; }
+@media (min-width: 1101px) and (max-width: 1500px) {
+  .header-div { flex-wrap: nowrap; padding-left: 28px; padding-right: 28px; gap: 16px; }
+  .header-div .pill-nav { --pill-pad-x: 16px; }
+  .header-div .logo-img { height: 76px; }
+  .header-div .cc-btn--hero { height: 48px; padding: 0 22px; font-size: 17px; }
+  .header-div .header-actions .animated-button { padding: 13px 30px; font-size: 14px; }
+}
+@media (max-width: 768px) { .header-div .header-actions > .cc-btn--hero { display: none; } }
+
+/* ---------- 14. Dashboard "What do you want to do today?" ------------------
+   It is a <nav>, so the generic `.cc-root nav` rule made it sticky at the top
+   of the screen: it floated over content (and over pop-ups) while scrolling. */
+.cc-root nav.quick-actions { position: static; top: auto; z-index: auto; }
+
+/* ==========================================================================
+   29 Nov review: nothing sits on the clock, nothing touches
+   ========================================================================== */
+/* ---------- 15. Page buttons sit under the intro, not on the clock --------
+   "Create a circle", "Refresh", "Manage circles", "Offer a service" were
+   pushed to the right edge of the header, exactly where the clock's face and
+   hand are drawn, so they looked stacked on top of it. They now sit in a row
+   under the page description; the right side belongs to the clock. */
+.cc-root .page-head { flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 18px; }
+.cc-root .page-head > :first-child { max-width: 680px; }
+
+/* ---------- 16. Breathing room between stacked boxes ---------------------- */
+.cc-root .join-strip + .circles-layout { margin-top: 28px; }
+.cc-root .insight-band { margin-bottom: 20px; }
+.cc-root details.measure { margin-top: 20px; }
+.cc-root .pulse-banner { margin-bottom: 18px; }
+
+/* ---------- 17. Dashboard goal card is solid: the clock hand no longer shows
+   through it */
+.cc-root .dash-goal { background: linear-gradient(180deg, var(--app-card-2), var(--app-card)) !important; backdrop-filter: none; }
+
+/* ---------- 18. Calculator: the sticky "Live estimate" never slides over a box
+   It sticks while you scroll the form; "Today so far" sat UNDER it and slid
+   beneath it. Today so far now comes first, so nothing is ever beneath the
+   sticky card. */
+.cc-root .calc-side .today-panel { order: -1; }
+
+/* ---------- 19. Dashboard: the clock stands beside the goal card ----------
+   The dashboard hand points to 12, straight through the goal card; the dial
+   moves right so the hand stands clear of it. */
+@media (min-width: 901px) { .cc-root[data-sec="dashboard"] .section-clock { right: -300px; top: -20px; } }
+
+/* ---------- 20. QA round: a note the other person must act on ------------- */
+.cc-root .row-note--warn { color: var(--brass, #e2b25c); }
+.cc-root .row-note--warn svg { vertical-align: -2px; }

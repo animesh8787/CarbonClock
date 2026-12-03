@@ -1,0 +1,354 @@
+/* ==========================================================================
+   cc-mobile.css — VERIFICATION UI, PHONE LAYOUT, PWA, COMFORT PASS
+   Loaded after cc-app.css. Three jobs:
+     1. Comfort: calmer accents (the lime glow was the brightest thing on
+        screen), slightly deeper base, softer orbs, AA-contrast text.
+     2. New components: QR display, camera scanner, session stepper, GPS trip
+        recorder, methodology panel.
+     3. Phone: bottom tab bar with a central Scan button, compact top bar,
+        safe-area insets (notch / home indicator), 44 px touch targets,
+        full-width sheets instead of floating modals.
+   ========================================================================== */
+
+/* ---------- 1. COMFORT PASS ---------- */
+.cc-root {
+  --app-lime: #bcd67a;            /* was #a3e635 — same hue family, ~35% less saturated */
+  --app-ink-2: #e2e6d2;           /* secondary text a touch brighter for contrast */
+  --app-muted: #b4bd9d;           /* labels: now >= 4.5:1 on the base */
+  --app-focus: #e8eed0;
+  --bn-h: 64px;
+  background:
+    radial-gradient(1100px 620px at 82% -12%, rgba(205, 211, 173, 0.11), transparent 60%),
+    radial-gradient(900px 520px at -8% 108%, rgba(20, 24, 10, 0.6), transparent 60%),
+    linear-gradient(180deg, #3e4a25 0%, #343f1d 55%, #2d361a 100%);
+  background-attachment: fixed;
+}
+.cc-root .orb-1 { opacity: .55; }
+.cc-root .orb-2 { opacity: .6; }
+.cc-root .chip--green { background: rgba(188, 214, 122, .12); color: var(--app-lime); border-color: rgba(188, 214, 122, .28); }
+.cc-root .chip--muted { background: rgba(244, 245, 236, .06); color: var(--app-muted); border-color: var(--app-line); }
+
+/* visible keyboard focus everywhere (accessibility) */
+.cc-root :is(a, button, input, select, textarea, summary):focus-visible {
+  outline: 2px solid var(--app-focus); outline-offset: 2px; border-radius: 10px;
+}
+.cc-root .skip-link {
+  position: absolute; left: 12px; top: -60px; z-index: 100; padding: 10px 14px;
+  background: var(--app-olive-100); color: #1e280d; border-radius: 10px; font-weight: 700;
+}
+.cc-root .skip-link:focus { top: 12px; }
+@media (prefers-reduced-motion: reduce) {
+  .cc-root .orb, .cc-root .trip-dot, .cc-root .scanner-frame span { animation: none !important; }
+}
+
+/* ---------- small shared pieces ---------- */
+.cc-root .btn--lg { padding: 15px 22px; font-size: .98rem; border-radius: var(--app-r-lg); }
+.cc-root .btn--full { width: 100%; }
+.cc-root .icon-btn {
+  width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--app-line);
+  background: var(--app-surface); color: var(--app-ink); cursor: pointer; font-size: 1rem; flex: none;
+}
+.cc-root .icon-btn:hover { background: var(--app-surface-2); }
+.cc-root .modal-sub { color: var(--app-ink-2); font-size: .88rem; margin: 0 0 12px; line-height: 1.5; }
+.cc-root .field-hint--warn { color: #f0c97a; }
+.cc-root .page-head-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.cc-root .form-narrow { max-width: 580px; }
+.cc-root .form-actions { display: flex; gap: 10px; justify-content: space-between; flex-wrap: wrap; margin-top: 22px; }
+.cc-root .tab-badge {
+  display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px; margin-left: 6px;
+  border-radius: 999px; background: var(--app-olive-200); color: #1e280d; font-size: .72rem; font-weight: 800;
+}
+.cc-root .tab-row--sm { margin: 14px 0; }
+.cc-root .or-divider { display: flex; align-items: center; gap: 12px; margin: 18px 0 4px; color: var(--app-muted); font-size: .78rem; }
+.cc-root .or-divider::before, .cc-root .or-divider::after { content: ""; flex: 1; height: 1px; background: var(--app-line); }
+.cc-root .field-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+.cc-root .nav-icon-btn {
+  width: 40px; height: 40px; display: inline-grid; place-items: center; border-radius: 12px;
+  border: 1px solid var(--app-line); background: var(--app-surface); color: var(--app-ink); cursor: pointer;
+}
+.cc-root .nav-icon-btn:hover { background: var(--app-surface-2); border-color: var(--app-olive-300); }
+
+/* ---------- 2a. QR display ---------- */
+.cc-root .qr-figure { margin: 8px auto; display: grid; justify-items: center; gap: 6px; }
+.cc-root .qr-figure canvas {
+  background: #f6f7ee; padding: 10px; border-radius: 18px; max-width: 100%; height: auto;
+  box-shadow: 0 0 0 1px rgba(205,211,173,.35), 0 18px 40px -18px rgba(0,0,0,.7);
+}
+.cc-root .proof-qr { text-align: center; display: grid; gap: 8px; justify-items: center; margin: 6px 0 4px; }
+.cc-root .proof-lede { color: var(--app-ink-2); font-size: .92rem; line-height: 1.5; margin: 0; }
+.cc-root .proof-code {
+  font-family: "Inconsolata", ui-monospace, monospace; font-size: 1.7rem; letter-spacing: .32em;
+  font-weight: 800; color: var(--app-ink); padding-left: .32em;
+}
+.cc-root .proof-timer { width: 220px; height: 4px; border-radius: 99px; background: var(--app-surface-2); overflow: hidden; }
+.cc-root .proof-timer span { display: block; height: 100%; background: var(--app-olive-200); transition: width .5s linear; }
+.cc-root .proof-panel { max-width: 480px; }
+
+.cc-root .proof-steps { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 0; margin: 14px 0 16px; counter-reset: step; }
+.cc-root .proof-steps li {
+  counter-increment: step; font-size: .72rem; color: var(--app-muted); text-align: center;
+  display: grid; justify-items: center; gap: 6px; line-height: 1.25;
+}
+.cc-root .proof-steps li::before {
+  content: counter(step); width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center;
+  border: 1px solid var(--app-line-2); font-weight: 800; color: var(--app-ink-2); background: var(--app-surface);
+}
+.cc-root .proof-steps li.is-current { color: var(--app-ink); }
+.cc-root .proof-steps li.is-current::before { background: var(--app-olive-200); color: #1e280d; border-color: transparent; box-shadow: 0 0 0 4px rgba(205,211,173,.18); }
+.cc-root .proof-steps li.is-done::before { content: "✓"; background: rgba(188,214,122,.2); color: var(--app-lime); border-color: rgba(188,214,122,.4); }
+
+.cc-root .proof-why { margin-top: 14px; border-top: 1px solid var(--app-line); padding-top: 12px; }
+.cc-root .proof-why summary { cursor: pointer; color: var(--app-ink-2); font-size: .86rem; font-weight: 700; }
+.cc-root .proof-why ul { margin: 10px 0 0; padding-left: 18px; color: var(--app-ink-2); font-size: .84rem; line-height: 1.55; display: grid; gap: 4px; }
+
+/* ---------- 2b. Camera scanner ---------- */
+.cc-root .scanner-backdrop { z-index: 80; }
+.cc-root .scanner-panel { max-width: 460px; }
+.cc-root .scanner-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+.cc-root .scanner-head h3 { margin: 0; }
+.cc-root .scanner-view {
+  position: relative; aspect-ratio: 1; width: 100%; border-radius: 20px; overflow: hidden;
+  background: #11150a; margin: 10px 0 6px;
+}
+.cc-root .scanner-view video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cc-root .scanner-frame { position: absolute; inset: 14%; border-radius: 22px; box-shadow: 0 0 0 999px rgba(10,13,5,.45); border: 2px solid rgba(232,238,208,.85); }
+.cc-root .scanner-frame span {
+  position: absolute; left: 8%; right: 8%; height: 2px; top: 10%;
+  background: linear-gradient(90deg, transparent, var(--app-lime), transparent);
+  animation: cc-scanline 2.2s ease-in-out infinite;
+}
+@keyframes cc-scanline { 0%,100% { top: 10%; } 50% { top: 88%; } }
+.cc-root .scanner-tip { position: absolute; bottom: 10px; left: 0; right: 0; margin: 0; text-align: center; font-size: .8rem; color: #eef0e2; text-shadow: 0 1px 4px #000; }
+.cc-root .scanner-manual { margin-top: 6px; }
+
+/* ---------- 2c. GPS trip recorder ---------- */
+.cc-root .trip-panel {
+  margin: 16px 0 6px; padding: 16px; border-radius: var(--app-r-lg);
+  border: 1px solid var(--app-line-2); background: rgba(205, 211, 173, .06);
+}
+.cc-root .trip-panel.is-live { border-color: rgba(188,214,122,.55); background: rgba(188,214,122,.08); }
+.cc-root .trip-head { display: flex; align-items: center; gap: 10px; }
+.cc-root .trip-head h4 { margin: 0; font-size: .95rem; color: var(--app-ink); }
+.cc-root .trip-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--app-olive-300); flex: none; display: inline-block; }
+.cc-root .trip-panel.is-live .trip-dot, .cc-root .trip-pill .trip-dot, .cc-root .engine-status-banner .trip-dot {
+  background: var(--app-lime); animation: cc-pulse 1.6s ease-in-out infinite;
+}
+@keyframes cc-pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(188,214,122,.6); } 50% { box-shadow: 0 0 0 7px rgba(188,214,122,0); } }
+.cc-root .trip-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 14px 0 4px; }
+.cc-root .trip-stats div { display: grid; gap: 2px; padding: 10px; border-radius: 12px; background: var(--app-surface); text-align: center; }
+.cc-root .trip-stats strong { font-size: 1.15rem; color: var(--app-ink); font-variant-numeric: tabular-nums; }
+.cc-root .trip-stats span { font-size: .7rem; color: var(--app-muted); }
+.cc-root .trip-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+.cc-root .trip-pill {
+  display: flex; align-items: center; gap: 10px; align-self: center; margin-top: -18px;
+  padding: 9px 16px; border-radius: 999px; text-decoration: none; font-size: .85rem; font-weight: 700;
+  color: var(--app-ink); background: rgba(188,214,122,.14); border: 1px solid rgba(188,214,122,.4);
+}
+.cc-root .ride-box { margin-top: 16px; }
+.cc-root .rider-list { list-style: none; padding: 0; margin: 4px 0; display: grid; gap: 6px; font-size: .88rem; color: var(--app-ink-2); }
+
+/* ---------- 2d. "How this is measured" ---------- */
+.cc-root .measure > summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--app-ink); }
+.cc-root .measure > summary::-webkit-details-marker { display: none; }
+.cc-root .measure > summary::after { content: "＋"; margin-left: auto; color: var(--app-muted); }
+.cc-root .measure[open] > summary::after { content: "－"; }
+.cc-root .measure-icon { width: 28px; height: 28px; border-radius: 9px; display: grid; place-items: center; background: var(--app-surface-2); }
+.cc-root .measure-body { margin-top: 14px; display: grid; gap: 10px; }
+.cc-root .measure-formula {
+  margin: 0; padding: 10px 12px; border-radius: 12px; background: rgba(0,0,0,.18);
+  font-family: "Inconsolata", ui-monospace, monospace; font-size: .9rem; color: var(--app-olive-100);
+}
+.cc-root .factor-table { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 6px; }
+.cc-root .factor-table > div { display: flex; justify-content: space-between; gap: 10px; padding: 8px 12px; border-radius: 10px; background: var(--app-surface); font-size: .84rem; color: var(--app-ink-2); }
+.cc-root .factor-table > div.is-current { outline: 1px solid var(--app-olive-300); background: var(--app-surface-2); color: var(--app-ink); }
+.cc-root .verify-ladder { list-style: none; padding: 0; margin: 4px 0 0; display: grid; gap: 8px; font-size: .85rem; color: var(--app-ink-2); line-height: 1.5; }
+.cc-root .verify-ladder .chip { margin-right: 6px; }
+
+/* ---------- time bank rows ---------- */
+.cc-root .txn-row .row-actions { align-items: center; }
+.cc-root .row-more { position: relative; }
+.cc-root .row-more > summary { list-style: none; }
+.cc-root .row-more > summary::-webkit-details-marker { display: none; }
+.cc-root .row-more-menu {
+  position: absolute; right: 0; top: calc(100% + 6px); z-index: 20; display: grid; gap: 6px; min-width: 170px;
+  padding: 8px; border-radius: 14px; background: #343f1d; border: 1px solid var(--app-line-2); box-shadow: var(--app-shadow-lg);
+}
+
+/* ---------- 3. TOP BAR + BOTTOM NAV ---------- */
+.cc-root .app-mobile-brand { display: none; }
+.cc-root .bottom-nav, .cc-root .sheet-backdrop { display: none; }
+
+@media (max-width: 900px) {
+  .cc-root .page { padding: 12px 14px calc(var(--bn-h) + 34px + env(safe-area-inset-bottom)); gap: 24px; }
+
+  /* compact top bar: brand left, credits + avatar right; PillNav hidden */
+  .cc-root .app-topbar {
+    position: sticky; top: 0; z-index: 40; min-height: 56px; padding: 8px 10px;
+    padding-top: calc(8px + env(safe-area-inset-top));
+    margin: -12px -14px 0; border-radius: 0 0 20px 20px; flex-wrap: nowrap !important;
+    background: rgba(45, 54, 26, .86); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--app-line);
+  }
+  .cc-root .app-topbar .app-nav, .cc-root .app-topbar .pill-nav-container, .cc-root .app-topbar nav.pill-nav { display: none !important; }
+  .cc-root .app-mobile-brand { display: flex !important; align-items: center; gap: 8px; text-decoration: none; color: var(--app-ink); font-weight: 800; letter-spacing: .01em; }
+  .cc-root .app-mobile-brand img { width: 32px; height: 32px; object-fit: contain; }
+  .cc-root .app-topbar-right { margin-left: auto; gap: 8px; }
+  .cc-root .nav-credit-unit { display: none; }
+  .cc-root .trip-pill { margin-top: -10px; }
+
+  /* bottom tab bar */
+  .cc-root .bottom-nav {
+    display: grid; grid-template-columns: repeat(5, 1fr); align-items: end;
+    position: fixed; left: 10px; right: 10px; top: auto !important; bottom: calc(10px + env(safe-area-inset-bottom)); z-index: 50;
+    margin: 0; width: auto; transform: none;
+    height: var(--bn-h); padding: 0 6px; border-radius: 22px;
+    background: rgba(38, 46, 21, .94); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--app-line-2); box-shadow: 0 18px 40px -16px rgba(0,0,0,.8);
+  }
+  .cc-root .bn-item {
+    height: 100%; display: grid; place-items: center; align-content: center; gap: 3px;
+    color: var(--app-muted); text-decoration: none; font-size: .68rem; font-weight: 700;
+    background: none; border: 0; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  }
+  .cc-root .bn-item.active { color: var(--app-ink); }
+  .cc-root .bn-item.active svg { stroke: var(--app-lime); }
+  .cc-root .bn-scan {
+    justify-self: center; width: 58px; height: 58px; margin-bottom: 18px; border-radius: 20px; border: 0;
+    display: grid; place-items: center; cursor: pointer; color: #1e280d;
+    background: linear-gradient(160deg, #e7ead6, #bcc596); box-shadow: 0 10px 24px -8px rgba(0,0,0,.7), 0 0 0 5px rgba(45,54,26,.9);
+  }
+  .cc-root .bn-scan svg { width: 26px; height: 26px; }
+
+  /* "More" sheet */
+  .cc-root .sheet-backdrop { display: block; position: fixed; inset: 0; z-index: 60; background: rgba(8,10,4,.55); animation: cc-fade .2s ease both; }
+  .cc-root .sheet {
+    position: absolute; left: 0; right: 0; bottom: 0; padding: 10px 16px calc(20px + env(safe-area-inset-bottom));
+    background: #313b1b; border-radius: 24px 24px 0 0; border-top: 1px solid var(--app-line-2);
+    animation: cc-sheet-up .28s cubic-bezier(.22,1,.36,1) both; display: grid; gap: 14px;
+  }
+  .cc-root .sheet-grip { width: 40px; height: 4px; border-radius: 99px; background: var(--app-line-2); justify-self: center; }
+  .cc-root .sheet-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .cc-root .sheet-item {
+    display: grid; justify-items: center; gap: 6px; padding: 14px 4px; border-radius: 16px; font-size: 1.3rem;
+    background: var(--app-surface); border: 1px solid var(--app-line); color: var(--app-ink); text-decoration: none; cursor: pointer;
+  }
+  .cc-root .sheet-item span { font-size: .72rem; font-weight: 700; color: var(--app-ink-2); }
+
+  /* feedback button sits above the bottom bar */
+  .cc-root .feedback-fab { bottom: calc(var(--bn-h) + 26px + env(safe-area-inset-bottom)) !important; right: 14px !important; }
+
+  /* modals become bottom sheets on phones */
+  .cc-root .modal-backdrop { align-items: flex-end !important; padding: 0 !important; }
+  .cc-root .modal-panel {
+    max-width: none !important; width: 100%; border-radius: 24px 24px 0 0 !important;
+    padding: 20px 18px calc(22px + env(safe-area-inset-bottom)) !important; max-height: 92vh;
+    animation: cc-sheet-up .3s cubic-bezier(.22,1,.36,1) both !important;
+  }
+  .cc-root .modal-actions { flex-wrap: wrap; }
+  .cc-root .modal-actions .btn { flex: 1 1 140px; }
+
+  /* touch targets + type */
+  .cc-root .btn { min-height: 44px; }
+  .cc-root .btn--sm { min-height: 40px; }
+  .cc-root .field { font-size: 16px; min-height: 46px; } /* 16px stops iOS zoom-on-focus */
+  .cc-root .page-title { font-size: clamp(1.45rem, 6.4vw, 2rem); }
+  .cc-root .page-head { gap: 14px; }
+  .cc-root .page-head-actions { width: 100%; }
+  .cc-root .page-head-actions .btn { flex: 1; }
+  .cc-root .tab-row { overflow-x: auto; flex-wrap: nowrap; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .cc-root .tab-row::-webkit-scrollbar { display: none; }
+  .cc-root .tab { flex: none; }
+  .cc-root .row { flex-direction: column; align-items: stretch; }
+  .cc-root .row-actions { justify-content: flex-start; flex-wrap: wrap; }
+  .cc-root .trip-stats { grid-template-columns: repeat(2, 1fr); }
+  .cc-root .app-footer { display: none; }
+  .cc-root .proof-steps li { font-size: .66rem; }
+}
+
+@media (max-width: 380px) {
+  .cc-root .sheet-grid { grid-template-columns: repeat(3, 1fr); }
+  .cc-root .field-pair { grid-template-columns: 1fr; }
+  .cc-root .proof-code { font-size: 1.4rem; }
+}
+
+/* installed app (standalone): no browser chrome -> respect the notch on desktop too */
+@media (display-mode: standalone) {
+  .cc-root .app-topbar { padding-top: max(8px, env(safe-area-inset-top)); }
+}
+
+@keyframes cc-sheet-up { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes cc-fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* Modals/sheets always sit above the sticky top bar and the bottom tab bar */
+.cc-root:has(.modal-backdrop) .bottom-nav,
+.cc-root:has(.modal-backdrop) .feedback-fab { display: none !important; }
+.cc-root:has(.modal-backdrop) .app-topbar { z-index: 0 !important; }
+.cc-root .page:has(.modal-backdrop) { z-index: 90; }
+
+@media (max-width: 900px) {
+  /* feedback becomes a small round button so it never covers content */
+  .cc-root .feedback-fab { width: 46px; height: 46px; padding: 0 !important; border-radius: 50% !important; justify-content: center; }
+  .cc-root .feedback-fab .fab-label { display: none; }
+}
+
+/* phones: transport modes 3-up and compact so the GPS recorder is reachable */
+@media (max-width: 560px) {
+  .cc-root .calc-mode-grid { grid-template-columns: repeat(3, 1fr) !important; gap: 8px !important; }
+  .cc-root .calc-mode-btn { padding: 10px 4px !important; font-size: .74rem !important; min-height: 0 !important; }
+}
+
+/* bottom bar: centred and capped on tablets; labels never wrap */
+@media (max-width: 900px) {
+  .cc-root .bottom-nav { max-width: 560px; margin: 0 auto !important; }
+  .cc-root .bn-item span { white-space: nowrap; font-size: .66rem; }
+}
+
+/* logo tap = refresh (phone brand mark spins like the desktop logo) */
+.cc-root .app-mobile-brand img { transition: transform .2s; }
+.cc-root .app-mobile-brand.is-spinning img { animation: cc-logo-spin .8s cubic-bezier(.4,0,.2,1); }
+@keyframes cc-logo-spin { 0% { transform: rotate(0) scale(1); } 55% { transform: rotate(330deg) scale(.86); } 100% { transform: rotate(360deg) scale(1); } }
+
+/* ---------- document scanning (bill / ticket OCR) ---------- */
+.cc-root .doc-scanner { margin: 4px 0 6px; }
+.cc-root .doc-scan-btn { justify-content: center; gap: 10px; border-style: dashed; padding: 14px; font-size: .92rem; }
+.cc-root .doc-reading { padding: 14px; border-radius: var(--app-r-md); background: var(--app-surface); }
+.cc-root .doc-progress { height: 6px; border-radius: 99px; background: var(--app-surface-2); overflow: hidden; }
+.cc-root .doc-progress span { display: block; height: 100%; background: var(--app-olive-200); transition: width .3s; }
+.cc-root .doc-review { padding: 14px; border-radius: var(--app-r-lg); border: 1px solid rgba(188,214,122,.45); background: rgba(188,214,122,.07); }
+.cc-root .doc-review-head { margin: 0 0 10px; font-weight: 700; color: var(--app-ink); }
+.cc-root .doc-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.cc-root .doc-field { display: grid; gap: 4px; font-size: .78rem; color: var(--app-muted); font-weight: 600; }
+.cc-root .doc-field .field { margin: 0; }
+@media (max-width: 420px) { .cc-root .doc-fields { grid-template-columns: 1fr; } }
+.cc-root .ticket-chip {
+  display: flex; align-items: center; gap: 10px; margin: 12px 0 4px; padding: 10px 12px; border-radius: 14px;
+  background: rgba(188,214,122,.1); border: 1px solid rgba(188,214,122,.4); font-size: .86rem; color: var(--app-ink-2);
+}
+.cc-root .ticket-chip span { flex: 1; }
+.cc-root .ticket-chip .icon-btn { width: 32px; height: 32px; }
+
+/* ---------- regional grid card ---------- */
+.cc-root .grid-region-card { display: flex; gap: 12px; margin-top: 14px; padding: 12px 14px; border-radius: var(--app-r-md); background: var(--app-surface); border: 1px solid var(--app-line); }
+.cc-root .grid-region-card strong { color: var(--app-ink); font-size: .92rem; }
+.cc-root .grid-region-card p { margin: 4px 0 0; font-size: .82rem; color: var(--app-ink-2); line-height: 1.5; }
+.cc-root .grid-region-card a { color: var(--app-olive-100); }
+.cc-root .grid-region-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--app-lime); margin-top: 6px; flex: none; }
+
+/* ---------- credit statement ---------- */
+.cc-root .statement-head { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 12px; }
+.cc-root .statement-head div { padding: 12px; border-radius: 14px; background: var(--app-surface); display: grid; gap: 2px; }
+.cc-root .statement-head span { font-size: .74rem; color: var(--app-muted); font-weight: 600; }
+.cc-root .statement-head strong { font-size: 1.4rem; color: var(--app-ink); font-variant-numeric: tabular-nums; }
+.cc-root .statement-list { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 6px; }
+.cc-root .statement-list li { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 12px; background: var(--app-surface); }
+.cc-root .statement-icon { font-size: 1.1rem; width: 28px; text-align: center; }
+.cc-root .statement-main { flex: 1; display: grid; gap: 2px; min-width: 0; }
+.cc-root .statement-main strong { font-size: .88rem; color: var(--app-ink); }
+.cc-root .statement-main span { font-size: .76rem; color: var(--app-muted); overflow-wrap: anywhere; }
+.cc-root .statement-amt { text-align: right; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--app-ink-2); display: grid; }
+.cc-root .statement-amt.is-in { color: var(--app-lime); }
+.cc-root .statement-amt.is-out { color: #e8b37a; }
+.cc-root .statement-amt small { font-weight: 500; font-size: .7rem; color: var(--app-muted); }
+.cc-root .nav-credit-pill { text-decoration: none; }
+.cc-root .nav-credit-held { margin-left: 6px; font-size: .74rem; color: var(--app-muted); }
