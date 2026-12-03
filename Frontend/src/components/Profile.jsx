@@ -4,6 +4,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { profileApi, authApi, carbonApi } from "../api";
 import { useAuth } from "../context/AuthContext";
 import { REGIONS } from '../utils/regions';
+import ThemeSwitch from "./ThemeSwitch";
 import AppShell from "./AppShell";
 import Icon, { IconTile } from "./Icon";
 import { labelOf } from "./QuickLog";
@@ -202,6 +203,10 @@ export default function Profile() {
             <form onSubmit={saveSettings}>
               <label className="field-label">Language / भाषा</label>
               <div style={{ margin: "4px 0 10px" }}><LanguageSwitch /></div>
+
+              <span className="field-label">Appearance</span>
+              <p className="field-hint">Auto follows your phone or computer.</p>
+              <div style={{ margin: "4px 0 10px" }}><ThemeSwitch /></div>
 
               <label className="field-label" htmlFor="p-region">State / UT</label>
               <p className="field-hint">Shows your regional grid and is used for EV and electricity estimates.</p>

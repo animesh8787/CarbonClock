@@ -9,6 +9,7 @@ import FeedbackWidget from "./FeedbackWidget";
 import SectionClock, { sectionOf } from "./SectionClock";
 import { initTabGliders, initReveal } from "../utils/motion";
 import QrScanner from "./QrScanner";
+import ThemeSwitch, { ThemeToggle } from "./ThemeSwitch";
 import usePwaInstall from "../hooks/usePwaInstall";
 import { tryLocation, activeTrips, onActiveTripsChange } from "../utils/geo";
 import { onOpenScanner, openGlobalScanner, emitDataChanged, openFeedback } from "../utils/appEvents";
@@ -174,10 +175,10 @@ export default function AppShell({ children, wide = false }) {
             activeHref={location.pathname}
             className="app-nav"
             ease="power2.easeOut"
-            baseColor="#cdd3ad"
-            pillColor="#2a3217"
-            hoveredPillTextColor="#1e280d"
-            pillTextColor="#f4f5ec"
+            baseColor="var(--nav-base)"
+            pillColor="var(--nav-pill)"
+            hoveredPillTextColor="var(--nav-hover-ink)"
+            pillTextColor="var(--nav-ink)"
             initialLoadAnimation={false}
             onLogoClick={refreshAll}
           />
@@ -187,6 +188,7 @@ export default function AppShell({ children, wide = false }) {
               <Icon d={ICONS.scan} />
             </button>
             {installButton("desktop-only")}
+            <ThemeToggle className="desktop-only" />
             <LanguageSwitch />
             <Link to="/marketplace?tab=credits" className={`nav-credit-pill${creditDelta ? " is-ticking" : ""}`} title="Your time credits — open statement">
               {creditDelta && <span key={creditDelta.k} className={`credit-float ${creditDelta.d > 0 ? "is-up" : "is-down"}`} aria-hidden="true">{creditDelta.d > 0 ? "+" : "−"}{Math.abs(creditDelta.d)}</span>}
@@ -248,6 +250,7 @@ export default function AppShell({ children, wide = false }) {
               <button className="sheet-item" onClick={handleLogout}><UiIcon name="logout" size={20} /><span>{t("nav.signout")}</span></button>
             </div>
             <div className="sheet-lang"><span>{t("nav.language")}</span><LanguageSwitch /></div>
+            <div className="sheet-lang"><span>Appearance</span><ThemeSwitch /></div>
             {installButton("btn--full")}
           </div>
         </div>

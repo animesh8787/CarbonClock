@@ -92,17 +92,6 @@
 /* --------------------------------------------------------------------------
    NAVIGATION
    -------------------------------------------------------------------------- */
-.cc-root nav {
-  display: flex; align-items: center; justify-content: space-between;
-  gap: 20px; flex-wrap: wrap; padding: 13px 20px;
-  background: rgba(26, 31, 14, 0.55);
-  backdrop-filter: blur(22px) saturate(1.2);
-  -webkit-backdrop-filter: blur(22px) saturate(1.2);
-  border: 1px solid var(--app-line);
-  border-radius: 100px;
-  box-shadow: var(--app-shadow);
-  position: sticky; top: 16px; z-index: 40;
-}
 .cc-root .logo {
   display: flex; align-items: center; gap: 10px;
   font-family: "Boldonse", Georgia, serif;
@@ -608,7 +597,6 @@
   .cc-root .page { padding: 18px 15px 70px; gap: 26px; }
   .cc-root .page-title { font-size: 1.58rem; }
   .cc-root .calc-readout-number { font-size: 2.5rem; }
-  .cc-root nav { top: 8px; padding: 11px 15px; border-radius: var(--app-r-xl); }
 }
 
 /* ==========================================================================
@@ -676,41 +664,6 @@
   background: var(--error-50); color: var(--error-500); border: 1px solid rgba(196,75,75,.25);
   padding: 10px 14px; border-radius: var(--radius-md); font-size: 13px; margin-bottom: 6px;
 }
-
-/* ==========================================================================
-   CONTACT PAGE — matches the app's dark olive field
-   ========================================================================== */
-.contact-shell { max-width: 660px; margin: 0 auto; padding: 56px 24px 90px; font-family: "Figtree", sans-serif; color: #f4f5ec; }
-.contact-intro { margin-bottom: 8px; }
-.contact-eyebrow { font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; color: #b9d46a; font-weight: 700; margin: 0 0 10px; }
-.contact-title { font-family: "Boldonse", Georgia, serif; font-size: 2.15rem; color: #f4f5ec; margin: 0 0 12px; letter-spacing: -.4px; }
-.contact-sub { color: #dbe0c8; font-size: .94rem; line-height: 1.65; margin: 0 0 38px; opacity: .85; }
-.contact-form {
-  background: rgba(244,245,236,.055); border: 1px solid rgba(205,211,173,.16);
-  border-radius: 24px; padding: 32px; position: relative; overflow: hidden;
-  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-  box-shadow: 0 18px 40px -22px rgba(10,14,6,.85);
-}
-.contact-success { background: rgba(185,212,106,.12); border: 1px solid rgba(185,212,106,.28); color: #b9d46a; padding: 12px 16px; border-radius: 14px; margin-bottom: 20px; font-size: .87rem; font-weight: 600; }
-.contact-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-@media (max-width: 520px) { .contact-row { grid-template-columns: 1fr; } }
-.contact-field { margin-bottom: 18px; }
-.contact-field label { display: block; font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: #a9b391; font-weight: 700; margin-bottom: 8px; }
-.contact-field input, .contact-field textarea {
-  width: 100%; padding: 12px 15px; border-radius: 14px; font-size: .91rem;
-  background: rgba(26,31,14,.4); border: 1px solid rgba(205,211,173,.16);
-  color: #f4f5ec; outline: none; font-family: inherit; resize: vertical; transition: .2s;
-}
-.contact-field input:focus, .contact-field textarea:focus { border-color: #aab487; background: rgba(26,31,14,.55); box-shadow: 0 0 0 4px rgba(185,212,106,.12); }
-.contact-field input::placeholder, .contact-field textarea::placeholder { color: rgba(169,179,145,.7); }
-.contact-submit {
-  width: 100%; padding: 14px; border-radius: 14px; border: none;
-  background: linear-gradient(140deg, #b8cf6e 0%, #6b7a4b 100%);
-  color: #1e280d; font-family: "Figtree", sans-serif; font-weight: 700; font-size: .92rem;
-  cursor: pointer; box-shadow: 0 10px 26px -12px rgba(185,212,106,.55); transition: .22s;
-}
-.contact-submit:hover { box-shadow: 0 14px 32px -12px rgba(185,212,106,.75); transform: translateY(-1px); }
-.contact-submit:disabled { opacity: .6; cursor: not-allowed; transform: none; }
 
 /* ==========================================================================
    APP TOPBAR — wraps the real PillNav (same component as the landing page)

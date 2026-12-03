@@ -1,0 +1,315 @@
+/* ==========================================================================
+   cc-studio.css — "CARBONCLOCK STUDIO" (loaded last)
+   One design layer for the signed-in app, the sign-in pages and Contact:
+   light and dark themes, Fraunces headings with Inter body text, and a
+   phone-first layout. The landing page is deliberately not targeted.
+   Class names are unchanged; older variables are re-pointed at the theme.
+   ========================================================================== */
+
+:root {
+  --font-serif: "Fraunces", "Noto Sans Devanagari", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", "Noto Sans", "Noto Sans Devanagari", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --spring: cubic-bezier(.2, .8, .2, 1);
+}
+
+/* ---------- 1. theme tokens ---------- */
+html[data-theme="light"] :is(.cc-root, .login-page, .signup-page, .contact-page) {
+  color-scheme: light;
+  --app-bg-0: #f1f0e5; --app-bg-1: #f8f7ef;
+  --app-card: #ffffff; --app-card-2: #ffffff; --app-card-3: #f2f3e8; --card-solid: #fffefa;
+  --app-ink: #1f2810; --app-ink-2: #3f4a2a; --app-muted: #5a6347;
+  --app-surface: rgba(84, 99, 47, .055); --app-surface-2: rgba(84, 99, 47, .09); --app-surface-3: rgba(84, 99, 47, .14);
+  --app-line: rgba(63, 74, 35, .11); --app-line-2: rgba(63, 74, 35, .22);
+  --app-lime: #4a6112; --app-amber: #855500; --app-rose: #a52f37; --brass: #855500; --app-focus: #4a6112;
+  --tint: #4d6420; --tint-ink: #ffffff; --tint-soft: #e6eed0;
+  --app-shadow: 0 1px 2px rgba(42, 50, 23, .06), 0 10px 28px -18px rgba(42, 50, 23, .28);
+  --app-shadow-lg: 0 2px 4px rgba(42, 50, 23, .06), 0 24px 48px -22px rgba(42, 50, 23, .34);
+  --field: #ffffff; --track: #e6e8d8; --seg-bg: rgba(84, 99, 47, .1); --seg-on: #ffffff; --seg-ink: #1f2810;
+  --bar: rgba(250, 249, 242, .95); --scrim: rgba(31, 40, 16, .38);
+  --page-bg:
+    radial-gradient(900px 520px at 90% -10%, var(--sec-glow, rgba(185, 212, 106, .35)), transparent 62%),
+    radial-gradient(700px 460px at -10% 4%, rgba(185, 212, 106, .22), transparent 60%),
+    linear-gradient(180deg, #f9f8f0 0%, #f1f0e5 100%);
+  --nav-base: #54632f; --nav-pill: #eceedd; --nav-ink: #2a3217; --nav-hover-ink: #ffffff;
+}
+html[data-theme="dark"] :is(.cc-root, .login-page, .signup-page, .contact-page) {
+  color-scheme: dark;
+  --app-bg-0: #28311a; --app-bg-1: #3a4520;
+  --app-card: rgba(32, 40, 22, .86); --app-card-2: rgba(37, 46, 26, .86); --app-card-3: #333f23; --card-solid: #262f19;
+  --app-ink: #f4f5ec; --app-ink-2: #e0e5d0; --app-muted: #c2cab0;
+  --app-surface: rgba(232, 240, 205, .06); --app-surface-2: rgba(232, 240, 205, .1); --app-surface-3: rgba(232, 240, 205, .15);
+  --app-line: rgba(222, 234, 188, .13); --app-line-2: rgba(222, 234, 188, .26);
+  --app-lime: #c6e077; --app-amber: #f0c56a; --app-rose: #f2aaaa; --brass: #f0c56a; --app-focus: #eef4d6;
+  --tint: #c6e077; --tint-ink: #1b240b; --tint-soft: rgba(198, 224, 119, .16);
+  --app-shadow: 0 1px 0 rgba(255, 255, 255, .05) inset, 0 16px 34px -22px rgba(8, 11, 3, .85);
+  --app-shadow-lg: 0 1px 0 rgba(255, 255, 255, .06) inset, 0 28px 54px -24px rgba(8, 11, 3, .95);
+  --field: rgba(17, 22, 10, .55); --track: rgba(12, 16, 6, .5); --seg-bg: rgba(14, 19, 8, .42); --seg-on: #e3edc4; --seg-ink: #1b240b;
+  --bar: rgba(34, 42, 21, .95); --scrim: rgba(7, 10, 3, .62);
+  --page-bg:
+    radial-gradient(1000px 560px at 86% -10%, var(--sec-glow, rgba(205, 211, 173, .2)), transparent 60%),
+    radial-gradient(900px 520px at -8% 108%, rgba(22, 27, 11, .6), transparent 60%),
+    linear-gradient(180deg, #45522a 0%, #36411f 48%, #28311a 100%);
+  --nav-base: #cdd3ad; --nav-pill: #252e18; --nav-ink: #f4f5ec; --nav-hover-ink: #1e280d;
+}
+
+/* leftovers from the first dashboard stylesheet still read these names */
+html[data-theme] .cc-root { --text: var(--app-ink); --text-2: var(--app-ink-2); --muted: var(--app-muted); --app-ink-3: var(--app-muted); }
+
+/* each section keeps its own accent, tuned for contrast in both themes */
+html[data-theme="light"] .cc-root:is([data-sec="dashboard"], [data-sec="calculator"]) { --sec: #4a6112; --sec-soft: #e4eecb; --sec-a: rgba(122, 158, 30, .14); --sec-b: rgba(122, 158, 30, .42); --sec-glow: rgba(185, 212, 106, .34); }
+html[data-theme="light"] .cc-root[data-sec="timebank"] { --sec: #855500; --sec-soft: #f7e8c6; --sec-a: rgba(204, 146, 34, .14); --sec-b: rgba(204, 146, 34, .42); --sec-glow: rgba(232, 190, 100, .3); }
+html[data-theme="light"] .cc-root[data-sec="circles"] { --sec: #1c5d9c; --sec-soft: #dcebf8; --sec-a: rgba(56, 128, 200, .13); --sec-b: rgba(56, 128, 200, .4); --sec-glow: rgba(124, 182, 238, .26); }
+html[data-theme="light"] .cc-root[data-sec="insights"] { --sec: #5b40b5; --sec-soft: #e9e3fb; --sec-a: rgba(120, 92, 220, .12); --sec-b: rgba(120, 92, 220, .38); --sec-glow: rgba(180, 156, 244, .26); }
+html[data-theme="light"] .cc-root[data-sec="leaderboard"] { --sec: #a63d28; --sec-soft: #fbe2da; --sec-a: rgba(220, 100, 74, .12); --sec-b: rgba(220, 100, 74, .38); --sec-glow: rgba(242, 145, 123, .24); }
+html[data-theme="light"] .cc-root[data-sec="profile"] { --sec: #53642a; --sec-soft: #e8edd5; --sec-a: rgba(122, 140, 70, .14); --sec-b: rgba(122, 140, 70, .4); --sec-glow: rgba(201, 214, 163, .38); }
+html[data-theme="light"] .cc-root[data-sec="admin"] { --sec: #43536d; --sec-soft: #e3e8f0; --sec-a: rgba(90, 110, 145, .13); --sec-b: rgba(90, 110, 145, .4); --sec-glow: rgba(185, 196, 214, .34); }
+html[data-theme="dark"] .cc-root:is([data-sec="dashboard"], [data-sec="calculator"]) { --sec: #c2e47c; --sec-soft: #dcefb4; }
+html[data-theme="dark"] .cc-root[data-sec="timebank"] { --sec: #f2c874; --sec-soft: #f6deaa; }
+html[data-theme="dark"] .cc-root[data-sec="circles"] { --sec: #acd4f8; --sec-soft: #cfe5fa; }
+html[data-theme="dark"] .cc-root[data-sec="insights"] { --sec: #d2c2fc; --sec-soft: #e2d8fd; }
+html[data-theme="dark"] .cc-root[data-sec="leaderboard"] { --sec: #ffbcab; --sec-soft: #fbd3c9; }
+
+/* ---------- 2. page, type ---------- */
+html[data-theme="light"]:has(:is(.cc-root, .login-page, .signup-page)), html[data-theme="light"] body:has(:is(.cc-root, .login-page, .signup-page)) { background-color: #f1f0e5; }
+html[data-theme="dark"]:has(:is(.cc-root, .login-page, .signup-page)), html[data-theme="dark"] body:has(:is(.cc-root, .login-page, .signup-page)) { background-color: #28311a; }
+
+html[data-theme] .cc-root { color: var(--app-ink); background: var(--page-bg) !important; background-attachment: fixed !important; }
+
+body :is(.cc-root, .login-page, .signup-page, .contact-shell),
+body :is(.cc-root, .login-page, .signup-page, .contact-shell) :where(*:not([class^="ri-"]):not([class*=" ri-"]):not(ion-icon):not(code):not(kbd):not(pre)) {
+  font-family: var(--font-sans) !important;
+}
+body :is(.cc-root, .login-page, .signup-page, .contact-shell) :is(h1, h2, h3, .page-title, .panel-title, .tile-title, .dash-name, .brand-title, .login-heading, .signup-heading, .contact-title) {
+  font-family: var(--font-serif) !important; font-weight: 600; letter-spacing: -.015em; font-optical-sizing: auto;
+}
+body :is(.cc-root, .login-page, .signup-page, .contact-shell) :is(h1, h2, h3, .page-title, .panel-title, .dash-name, .contact-title) :where(span, em, strong, a) { font-family: inherit !important; }
+body .cc-root :is(.card-number, .calc-readout-number, .pulse-stat-value, .profile-stat strong, .aside-balance strong, .statement-head strong, .goal-ring strong, .unlock-ring strong, .insight-ring strong, .calc-readout-saved strong, .app-mobile-brand span, .app-boot-word) {
+  font-family: var(--font-serif) !important; font-weight: 600; font-variant-numeric: tabular-nums lining-nums; letter-spacing: -.01em;
+}
+body .cc-root :is(.proof-code, .code-value, .code-input, .measure-formula) { font-family: var(--font-mono) !important; }
+
+html .cc-root .page-title { font-size: clamp(2.05rem, 3.4vw, 2.65rem); line-height: 1.1; }
+html .cc-root .page-sub { font-size: .95rem; line-height: 1.55; }
+html .cc-root .panel-title { font-size: 1.3rem; line-height: 1.25; }
+html .cc-root .tile-title { font-size: 1.14rem; line-height: 1.3; }
+html .cc-root .dash-name { font-size: clamp(2.05rem, 3.6vw, 2.8rem); }
+html[data-theme] .cc-root :is(.page-eyebrow, .section-label, .aside-title) { font-size: .72rem; letter-spacing: .13em; font-weight: 700; }
+html[data-theme] .cc-root[data-sec] .page-head .page-title::after { width: 44px; margin-top: 10px; }
+html[data-theme] .cc-root[data-sec="dashboard"] .page-head .page-title::after { display: none; }
+
+/* ---------- 3. surfaces ---------- */
+html[data-theme] .cc-root :is(.panel, .tile, .card, .stat-card, .insight-card, .row, .how-card) {
+  background: var(--app-card); border: 1px solid var(--app-line); border-radius: 22px; box-shadow: var(--app-shadow);
+}
+html[data-theme] .cc-root :is(.panel, .tile, .card)::after { display: none; }
+@media (hover: hover) {
+  html[data-theme] .cc-root :is(.tile, .stat-card, .insight-card, .row):hover { border-color: var(--sec-b, var(--app-line-2)); box-shadow: var(--app-shadow-lg); }
+}
+html[data-theme] .cc-root .stats-grid .stat-card { border-top: 1px solid var(--app-line); }
+html[data-theme] .cc-root .stat-card.active { border-color: var(--sec-b); }
+html[data-theme] .cc-root .dash-goal { background: var(--app-card) !important; }
+html[data-theme] .cc-root :is(.empty-state) { border-radius: 22px; border-color: var(--app-line-2); }
+html[data-theme] .cc-root :is(.trip-panel, .quick-log, .tier-track, .grid-region-card, .doc-review, .doc-reading) { border-radius: 18px; }
+html[data-theme] .cc-root :is(.card-bar-track, .domain-track, .streak-track, .challenge-track, .tier-bar, .member-meter) { background: var(--track); }
+html[data-theme] .cc-root :is(.circle-code-block, .challenge-row, .aside-balance div, .aside-code .circle-code, .measure-formula) { background: var(--app-surface); }
+/* boxes inside cards need a tint of their own (the card variables are white in light) */
+html[data-theme] .cc-root :is(.trip-panel, .doc-reading, .grid-region-card, .trip-stats div, .statement-head div, .statement-list li, .factor-table > div) { background: var(--app-surface); }
+html[data-theme] .cc-root .row-more-menu { background: var(--card-solid); }
+html[data-theme] .cc-root .pulse-banner { background: var(--app-card); border-radius: 22px; }
+
+/* ---------- 4. controls ---------- */
+html[data-theme] .cc-root .btn { border-radius: 999px; font-weight: 600; letter-spacing: -.005em; }
+html[data-theme] .cc-root .btn--lg { padding: 15px 24px; }
+html[data-theme] .cc-root .btn:not(.btn--primary):not(.btn--danger) { background: var(--app-surface-2); border-color: var(--app-line); color: var(--app-ink); }
+html[data-theme] .cc-root .btn:not(.btn--primary):not(.btn--danger):hover:not(:disabled) { background: var(--app-surface-3); border-color: var(--app-line-2); }
+html[data-theme] .cc-root .btn--ghost:not(.btn--primary) { background: transparent; border-color: var(--app-line-2); }
+html[data-theme="light"] .cc-root .btn--primary { background: var(--sec, var(--tint)); border-color: transparent; color: #fff; box-shadow: 0 10px 22px -12px var(--sec, var(--tint)); }
+html[data-theme="light"] .cc-root .btn--primary:hover:not(:disabled) { background: color-mix(in srgb, var(--sec, #4d6420) 86%, #000); }
+html[data-theme="dark"] .cc-root .btn--primary { background: var(--sec-soft, #dcefb4); border-color: transparent; color: #17200c; }
+html[data-theme] .cc-root .btn--primary * { color: inherit; }
+
+html[data-theme] .cc-root .field { background: var(--field); color: var(--app-ink); border: 1px solid var(--app-line-2); border-radius: 14px; }
+html[data-theme] .cc-root .field:focus { border-color: var(--sec, var(--tint)); box-shadow: 0 0 0 4px var(--sec-a, var(--tint-soft)); }
+html[data-theme] .cc-root .field::placeholder { color: var(--app-muted); opacity: .8; }
+html[data-theme] .cc-root :is(option, optgroup) { background: var(--card-solid); color: var(--app-ink); }
+html[data-theme] .cc-root input:is([type="checkbox"], [type="radio"], [type="range"]) { accent-color: var(--tint); }
+
+/* tabs read as one segmented control */
+html[data-theme] .cc-root .tab-row { gap: 2px; padding: 4px; border-radius: 999px; background: var(--seg-bg); border: 1px solid var(--app-line); width: fit-content; max-width: 100%; }
+html[data-theme] .cc-root .tab { background: transparent; border-color: transparent; color: var(--app-ink-2); border-radius: 999px; font-weight: 600; }
+html[data-theme] .cc-root .tab::after { display: none; }
+html[data-theme] .cc-root .tab-row > .tab.is-active { background: var(--seg-on); color: var(--seg-ink); box-shadow: 0 1px 2px rgba(20, 28, 8, .14), 0 6px 14px -10px rgba(20, 28, 8, .5); }
+html[data-theme] .cc-root .tab-row.has-glider .tab-glider { background: var(--seg-on); box-shadow: 0 6px 14px -10px rgba(20, 28, 8, .5); }
+html[data-theme] .cc-root .tab-badge { background: var(--tint); color: var(--tint-ink); }
+html[data-theme] .cc-root .seg { background: var(--seg-bg); border-color: var(--app-line); }
+html[data-theme] .cc-root .seg-btn.is-active { background: var(--seg-on); color: var(--seg-ink); box-shadow: 0 4px 12px -8px rgba(20, 28, 8, .55); }
+html[data-theme] .cc-root .seg.has-glider .tab-glider { background: var(--seg-on); box-shadow: none; }
+html[data-theme] .cc-root :is(.diet-chip.is-active, .chip.is-on, .calc-mode-btn.is-active .calc-mode-icon, .logged-check, .proof-steps li.is-current::before) { background: var(--tint); border-color: var(--tint); color: var(--tint-ink); }
+html[data-theme] .cc-root .diet-chip.is-active .ic { color: var(--tint-ink); }
+html[data-theme] .cc-root .calc-mode-btn { border-radius: 18px; }
+html[data-theme] .cc-root .calc-mode-btn.is-active { border-color: var(--tint); background: var(--tint-soft); box-shadow: none; color: var(--app-ink); }
+
+.theme-switch { display: inline-flex; gap: 2px; padding: 3px; border-radius: 999px; background: var(--seg-bg); border: 1px solid var(--app-line); }
+.theme-switch button { border: 0; background: transparent; color: var(--app-ink-2); font: inherit; font-size: .8rem; font-weight: 600; min-width: 58px; min-height: 34px; padding: 0 12px; border-radius: 999px; cursor: pointer; transition: background .25s var(--spring), color .2s; }
+.theme-switch button.is-on { background: var(--seg-on); color: var(--seg-ink); box-shadow: 0 4px 12px -8px rgba(20, 28, 8, .55); }
+html[data-theme] :is(.cc-root, .login-page, .signup-page) .lang-switch { background: var(--seg-bg); border-color: var(--app-line); }
+html[data-theme] :is(.cc-root, .login-page, .signup-page) .lang-switch button { color: var(--app-ink-2); }
+html[data-theme] :is(.cc-root, .login-page, .signup-page) .lang-switch button.is-on { background: var(--seg-on); color: var(--seg-ink); }
+
+/* ---------- 5. chrome: top bar, sheets, dialogs, toasts ---------- */
+html[data-theme] .cc-root .app-topbar { background: var(--bar); border: 1px solid var(--app-line); box-shadow: var(--app-shadow); backdrop-filter: blur(22px) saturate(1.5); -webkit-backdrop-filter: blur(22px) saturate(1.5); }
+html[data-theme] .cc-root .app-topbar .pill-nav { background: transparent !important; }
+html[data-theme] .cc-root .app-topbar .pill.is-active { background: var(--tint); }
+html[data-theme] .cc-root .app-topbar .pill.is-active .pill-label { color: var(--tint-ink); }
+html[data-theme] .cc-root :is(.nav-icon-btn, .nav-logout) { background: var(--app-surface); border-color: var(--app-line); color: var(--app-ink); }
+html[data-theme] .cc-root .nav-mini-avatar { color: #17200c; background: linear-gradient(140deg, #e3edc4, #b9d46a); }
+html[data-theme="light"] .cc-root .nav-credit-pill { background: #faf0d4 !important; border-color: rgba(133, 85, 0, .3) !important; }
+html[data-theme] .cc-root .modal-backdrop { background: var(--scrim); }
+html[data-theme] .cc-root .modal-panel { background: var(--card-solid); border: 1px solid var(--app-line-2); border-radius: 28px; box-shadow: var(--app-shadow-lg); }
+html[data-theme] .cc-root .app-footer { border-top-color: var(--app-line); }
+html[data-theme="light"] { --toast-bg: rgba(255, 254, 250, .94); --toast-ink: #1f2810; --toast-line: rgba(63, 74, 35, .16); }
+html[data-theme="dark"] { --toast-bg: rgba(32, 40, 22, .95); --toast-ink: #f4f5ec; --toast-line: rgba(222, 234, 188, .22); }
+html[data-theme="light"] .toast-undo .btn { color: #4a6112; border-color: rgba(74, 97, 18, .35); }
+
+/* ---------- 6. light-theme repairs for colours that assumed a dark page ---------- */
+html[data-theme] .cc-root :is(.nav-link-label, .card-sub strong, .field-hint--accent, .row-note, .tile:hover .tile-title, .engine-profile-stat-value, .measure-formula, .grid-region-card a, .quick-actions-title, .help-tile .help-due, .quick-chip-amt, .aside-title) { color: var(--app-ink-2); }
+html[data-theme] .cc-root .row-note--warn { color: var(--brass); }
+html[data-theme] .cc-root :is(.page-eyebrow, .section-label) { color: var(--sec, var(--tint)); }
+html[data-theme] .cc-root[data-sec="dashboard"] .section-label { color: var(--app-amber); }
+html[data-theme] .cc-root :is(.quick-chip, .qa-btn) { background: var(--app-card); color: var(--app-ink); border-color: var(--app-line-2); }
+html[data-theme] .cc-root :is(.quick-log-head, .overdue-box) { color: var(--app-ink); }
+html[data-theme] .cc-root .quick-log { background: var(--app-surface); border-color: var(--app-line); }
+html[data-theme] .cc-root .quick-chip-go { color: var(--app-lime); }
+html[data-theme] .cc-root .rel-chip { color: var(--app-ink-2); border-color: var(--app-line-2); }
+html[data-theme] .cc-root :is(.row-note, .field-hint, .tile-desc, .notice) a:not(.btn) { color: var(--app-lime); }
+html[data-theme="light"] .cc-root :is(.dash-streak, .dash-streak svg, .field-hint--warn, .statement-amt.is-out, .rel-chip.is-low, .trend-kpis strong.is-bad, .chip-btn.is-warn) { color: #8c4a10; }
+html[data-theme="light"] .cc-root :is(.rel-chip.is-good, .trend-kpis strong.is-good, .ic--ok, .diet-chip:not(.is-active) .ic, .swap-hint .ic) { color: #3d6b1f; }
+html[data-theme="light"] .cc-root :is(.ic--warn, .notice--warn .ic, .star.is-on, .feedback-stars) { color: #a56b00; }
+html[data-theme="light"] .cc-root .section-clock :is(.tick, .tick--hour, .clock-rim, .clock-inner) { stroke: rgba(84, 99, 47, .17); }
+html[data-theme="light"] .cc-root .section-clock { opacity: .75; }
+html[data-theme="light"] .cc-root .orb { opacity: .08 !important; }
+html[data-theme="light"] .cc-root::after { opacity: .035; }
+html[data-theme="light"] .cc-root .pulse-stat-label { text-shadow: none; }
+html[data-theme="light"] .cc-root .trend-tip { background: #fffefa; }
+html[data-theme="light"] .cc-root .avg-label { fill: #855500; stroke: #fff; }
+html[data-theme="light"] .cc-root .avg-line { stroke: #a56b00; }
+html[data-theme="light"] .cc-root .logged-burst { background: radial-gradient(circle at 50% 40%, rgba(185, 212, 106, .35), transparent 62%), var(--card-solid) !important; }
+html[data-theme="light"] .cc-root .page-head .page-eyebrow::before { filter: brightness(.62) saturate(1.5); }
+/* the emblem's white lettering needs its own dark tile on a light page */
+html[data-theme="light"] :is(.login-page, .signup-page) .brand-icon--img { width: 78px; height: 78px; padding: 7px; border-radius: 22px; background: #2a3217; }
+/* pastel chart and icon colours are deepened so they hold up on white */
+html[data-theme="light"] .cc-root :is(.trend-plot .bar, .compare-card svg path, .compare-card svg circle, .legend-chip i, .today-stack span, .rank-fill) { filter: saturate(1.15) brightness(.82); }
+html[data-theme="light"] .cc-root .stats-grid .stat-card .card-number { color: color-mix(in srgb, var(--c) 38%, #10160a); }
+html[data-theme="light"] .cc-root .stats-grid .stat-card .ic-tile { color: color-mix(in srgb, var(--c) 45%, #10160a); }
+html[data-theme="light"] .cc-root .qa-btn svg { color: color-mix(in srgb, var(--qa) 45%, #10160a); }
+html[data-theme="light"] .cc-root[data-sec="timebank"] .bank-aside .count-up { color: var(--brass); }
+
+/* ---------- 7. layout fixes for narrow screens (all widths) ---------- */
+/* styles.css gives an older, unscoped .profile-avatar a 48px flex-basis that squashed the photo */
+.cc-root .profile-avatar { flex: none; }
+/* leaderboard ring: "3/5" was split onto two rows by the circle page's ring rules */
+.cc-root .unlock-ring .unlock-ring-text { display: flex; align-items: center; justify-content: center; margin: 0; font-size: 1.9rem; color: var(--app-ink); }
+/* a <nav> used as a plain block of shortcuts */
+.cc-root .quick-actions { display: block; }
+.cc-root .app-footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; }
+.cc-root :is(.tile-grid, .circles-main .tile-grid) { grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); }
+.cc-root .stats-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 228px), 1fr)); }
+.cc-root .two-col { grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+.cc-root .factor-table { grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); }
+.cc-root .insight-band-side { min-width: min(210px, 100%); }
+.cc-root .join-strip-copy { min-width: min(200px, 100%); }
+.cc-root .unlock-join .field { min-width: min(130px, 100%); }
+.cc-root .proof-timer { width: min(220px, 100%); }
+
+/* ---------- 8. phones ---------- */
+@media (max-width: 900px) {
+  html .cc-root .page { gap: 20px; }
+  html[data-theme] .cc-root .app-topbar { border-radius: 0; border-width: 0 0 1px; box-shadow: none; padding-left: 16px; padding-right: 14px; }
+  html .cc-root .app-mobile-brand span { font-size: 1.12rem; }
+  html .cc-root .page-title { font-size: clamp(2rem, 8.6vw, 2.35rem); }
+  html .cc-root .dash-name { font-size: clamp(1.75rem, 7.6vw, 2.2rem); overflow-wrap: anywhere; }
+  html .cc-root .page-head { margin-bottom: 4px; gap: 14px; }
+  html .cc-root .page-head .page-eyebrow::before { width: 38px; height: 38px; margin-bottom: 12px; border-radius: 12px; background-size: 20px 20px, cover; }
+  html .cc-root .section-label { margin: 24px 0 14px; }
+  html .cc-root .tab-row { width: 100%; margin-bottom: 16px; }
+
+  /* floating glass tab bar with a raised scan button */
+  html[data-theme] .cc-root .bottom-nav { height: var(--bn-h); left: 12px; right: 12px; border-radius: 32px; padding: 0 8px; background: var(--bar); border: 1px solid var(--app-line-2); box-shadow: 0 18px 40px -18px rgba(10, 14, 4, .55); backdrop-filter: blur(24px) saturate(1.6); -webkit-backdrop-filter: blur(24px) saturate(1.6); }
+  html[data-theme] .cc-root .bn-item { color: var(--app-muted); font-weight: 600; gap: 1px; }
+  html[data-theme] .cc-root .bn-item svg { box-sizing: content-box; padding: 3px 13px; border-radius: 999px; transition: background .3s var(--spring); }
+  html[data-theme] .cc-root .bn-item.active { color: var(--app-ink); }
+  html[data-theme] .cc-root .bn-item.active svg { background: var(--tint-soft); stroke: var(--tint); }
+  html[data-theme] .cc-root .bn-scan { width: 60px; height: 60px; border-radius: 50%; margin-bottom: 20px; color: #1b240b; background: linear-gradient(160deg, #e6f1bd, #b9d46a); box-shadow: 0 12px 24px -10px rgba(20, 28, 8, .6), 0 0 0 5px var(--app-bg-1); }
+  html[data-theme="light"] .cc-root .bn-scan { color: #fff; background: linear-gradient(160deg, #71883a, #3f4a23); }
+
+  /* sheets: grabber, rounded, scrollable */
+  html[data-theme] .cc-root .sheet-backdrop { background: var(--scrim); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+  html[data-theme] .cc-root .sheet { background: var(--card-solid); border-radius: 30px 30px 0 0; border-top: 1px solid var(--app-line-2); max-height: 90dvh; overflow-y: auto; }
+  html[data-theme] .cc-root .sheet-item { background: var(--app-surface); border-color: var(--app-line); border-radius: 18px; min-height: 76px; align-content: center; }
+  html[data-theme] .cc-root .sheet-item .ic { color: var(--tint); }
+  html[data-theme] .cc-root .sheet-lang { padding: 2px 4px; gap: 12px; flex-wrap: wrap; }
+  html[data-theme] .cc-root .sheet-grip { width: 38px; height: 5px; background: var(--app-line-2); }
+  html[data-theme] .cc-root .modal-panel { border-radius: 30px 30px 0 0 !important; border-width: 1px 0 0; max-height: 92dvh; overflow-y: auto; }
+
+  html[data-theme] .cc-root .btn { min-height: 46px; }
+  html[data-theme] .cc-root .btn--sm { min-height: 44px; }
+  html[data-theme] .cc-root :is(.tab, .seg-btn, .diet-chip) { min-height: 40px; }
+  html[data-theme] .cc-root :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) { font-size: 16px; }
+  html .cc-root :is(.empty-state) { padding: 36px 20px; }
+}
+
+@media (max-width: 600px) {
+  html .cc-root .page { padding-left: 16px; padding-right: 16px; }
+  html .cc-root .app-topbar { margin-left: -16px; margin-right: -16px; }
+  html .cc-root .panel { padding: 20px 18px; }
+  html .cc-root :is(.tile, .stat-card, .insight-card) { padding: 18px; }
+  html .cc-root .row { padding: 16px; }
+  .cc-root .statement-head { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .cc-root .statement-head div { padding: 10px; align-content: space-between; }
+  .cc-root .statement-head span { font-size: .68rem; }
+  .cc-root .proof-steps { grid-template-columns: 1fr 1fr; row-gap: 12px; }
+  .cc-root .tier-steps { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+  .cc-root .tier-steps small { font-size: .62rem; overflow-wrap: anywhere; }
+  .cc-root :is(.field-pair, .doc-fields) { grid-template-columns: 1fr; }
+  .cc-root .profile-id-top { flex-direction: column; text-align: center; gap: 14px; }
+  .cc-root .profile-chips, .cc-root .profile-avatar-actions { justify-content: center; text-align: center; }
+  .cc-root .profile-stats { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 400px) {
+  html .cc-root .tab { padding-left: 13px; padding-right: 13px; }
+  .cc-root .aside-balance { grid-template-columns: 1fr; }
+  .theme-switch button { min-width: 52px; padding: 0 9px; }
+}
+
+/* ---------- 9. sign in, sign up and the email pages ---------- */
+html[data-theme] :is(.login-page, .signup-page) { background: var(--page-bg); min-height: 100vh; min-height: 100dvh; padding: calc(84px + env(safe-area-inset-top)) 16px calc(32px + env(safe-area-inset-bottom)); }
+html[data-theme] :is(.login-page, .signup-page) .bg1-container { pointer-events: none; }
+html[data-theme="light"] :is(.login-page, .signup-page) .bg1-container { opacity: .28; -webkit-mask: linear-gradient(180deg, #000, transparent 55%); mask: linear-gradient(180deg, #000, transparent 55%); }
+html[data-theme="dark"] :is(.login-page, .signup-page) .bg1-container { opacity: .7; }
+html[data-theme] :is(.login-page, .signup-page) .brand-title { color: var(--app-ink); font-size: 2.3rem; letter-spacing: -.02em; }
+html[data-theme] :is(.login-page, .signup-page) .brand-subtitle { color: var(--app-ink-2); }
+html[data-theme] :is(.login-card, .signup-card) { background: var(--card-solid); border: 1px solid var(--app-line); border-radius: 28px; box-shadow: var(--app-shadow-lg); }
+html[data-theme] :is(.login-heading, .signup-heading) { color: var(--app-ink); font-size: 1.85rem; }
+html[data-theme] body :is(.login-page, .signup-page) :is(.login-subheading, .signup-subheading, .password-toggle, .form-hint, .login-footer, .signup-footer, .input-icon) { color: var(--app-muted); }
+html[data-theme] :is(.login-page, .signup-page) .form-label { color: var(--app-ink-2); text-transform: none; letter-spacing: 0; font-size: .86rem; }
+html[data-theme] :is(.login-page, .signup-page) .form-input { background: var(--field); color: var(--app-ink); border: 1px solid var(--app-line-2); border-radius: 14px; font-size: 16px; min-height: 50px; }
+html[data-theme] :is(.login-page, .signup-page) .form-input--with-icon { padding-left: 42px; }
+html[data-theme] :is(.login-page, .signup-page) .form-input:focus { border-color: var(--tint); box-shadow: 0 0 0 4px var(--tint-soft); }
+html[data-theme] :is(.login-page, .signup-page) .form-input::placeholder { color: var(--app-muted); opacity: .75; }
+html[data-theme] :is(.login-page, .signup-page) .password-toggle { min-height: 40px; padding: 4px 8px; font-weight: 600; }
+html[data-theme] body :is(.login-page, .signup-page) .submit-button { background: var(--tint); color: var(--tint-ink); border-radius: 999px; min-height: 52px; font-weight: 600; box-shadow: 0 14px 26px -16px var(--tint); }
+html[data-theme] :is(.login-page, .signup-page) :is(.login-link, .signup-link, .login-card a:not(.btn), .signup-card a:not(.btn)) { color: var(--tint); }
+html[data-theme] :is(.login-page, .signup-page) a.submit-button { color: var(--tint-ink); }
+html[data-theme="dark"] :is(.login-page, .signup-page) :is(.login-message--error, .signup-message--error) { background: rgba(242, 130, 130, .14); color: #ffc4c4; border-color: rgba(242, 130, 130, .35); }
+html[data-theme="dark"] :is(.login-page, .signup-page) .login-message--success, html[data-theme="dark"] .signup-page .signup-message--success { background: var(--tint-soft); color: var(--tint); }
+html[data-theme] :is(.login-page, .signup-page) :is(.auth-topbar-back, .auth-topbar-brand) { color: var(--app-ink); }
+html[data-theme] :is(.login-page, .signup-page) .auth-topbar { padding-top: calc(16px + env(safe-area-inset-top)); }
+html[data-theme] :is(.login-page, .signup-page) .auth-topbar-back { background: var(--app-surface); border-color: var(--app-line-2); min-height: 40px; }
+@media (max-width: 480px) {
+  html[data-theme] :is(.login-card, .signup-card) { padding: 28px 20px 22px; border-radius: 26px; }
+  html[data-theme] :is(.login-page, .signup-page) .brand-title { font-size: 2rem; }
+  html[data-theme] .signup-page .name-row { grid-template-columns: 1fr; flex-direction: column; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .theme-switch button, .cc-root .bn-item svg { transition: none; }
+}

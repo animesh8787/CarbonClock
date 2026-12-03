@@ -13,6 +13,7 @@ import "./cc-layout.css";
 import "./cc-look.css";
 import "./cc-icons.css";
 import "./cc-motion.css";
+import "./cc-studio.css";
 import { resumeSavedTrips } from "./utils/geo";
 import { reloadOnceForNewVersion } from "./utils/lazyRetry";
 

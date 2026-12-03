@@ -42,7 +42,7 @@ export default function CircleCompare() {
   const friends = people.filter((p) => !p.isMe);
   const colorOf = useMemo(() => Object.fromEntries(friends.map((f, i) => [f.id, PALETTE[(i + 2) % PALETTE.length]])), [friends]);
   const lines = [
-    ...(me ? [{ id: "me", name: t("cmp.you"), values: me.values, color: "#f2f5e6", bold: true }] : []),
+    ...(me ? [{ id: "me", name: t("cmp.you"), values: me.values, color: "currentColor", bold: true }] : []),
     ...(data ? [{ id: "avg", name: t("cmp.avg"), values: data.average, color: "#9ccf6e", dash: true }] : []),
     ...friends.filter((f) => on[f.id]).map((f) => ({ id: f.id, name: f.name, values: f.values, color: colorOf[f.id] })),
   ];
@@ -104,7 +104,7 @@ export default function CircleCompare() {
 
           {friends.length > 0 && (
             <div className="legend-chips">
-              <span className="legend-chip is-static"><i style={{ background: "#f2f5e6" }} /> {t("cmp.you")}</span>
+              <span className="legend-chip is-static"><i style={{ background: "currentColor" }} /> {t("cmp.you")}</span>
               <span className="legend-chip is-static"><i className="dash" /> {t("cmp.avg")}</span>
               {friends.map((f) => (
                 <button key={f.id} type="button" aria-pressed={!!on[f.id]} className={`legend-chip ${on[f.id] ? "" : "is-off"}`}

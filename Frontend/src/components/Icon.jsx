@@ -8,7 +8,7 @@ import {
   Undo2, Banknote, TriangleAlert,
   AirVent, Fan, Refrigerator, WashingMachine, Tv, Laptop, ShowerHead, Microwave, Search, MapPinned, ChartLine,
   ChartNoAxesColumn, Layers, UserX, UserCheck, ShieldAlert, ScrollText, SlidersHorizontal, Sun, Plug, Shirt, House,
-  Plus, Minus, ArrowUpRight, ArrowDownRight, Thermometer, Snowflake,
+  Plus, Minus, ArrowUpRight, ArrowDownRight, Thermometer, Snowflake, Moon,
 } from "lucide-react";
 import { AutoRickshaw, ERickshaw, LpgCylinder, Metro, Thali, PressureCooker } from "./IndiaIcons";
 
@@ -31,7 +31,7 @@ export const ICONS = {
   // ui
   search: Search, region: MapPinned, line: ChartLine, bars: ChartNoAxesColumn, layers: Layers, suspend: UserX,
   unsuspend: UserCheck, risk: ShieldAlert, audit: ScrollText, sliders: SlidersHorizontal, sun: Sun, plug: Plug,
-  clothing: Shirt, home: House, plus: Plus, minus: Minus, up: ArrowUpRight, down: ArrowDownRight,
+  clothing: Shirt, moon: Moon, home: House, plus: Plus, minus: Minus, up: ArrowUpRight, down: ArrowDownRight,
   // cooking
   lpg_cylinder: LpgCylinder, png: Flame,
   // diets

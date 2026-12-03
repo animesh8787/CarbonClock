@@ -6,6 +6,11 @@
     <title>CarbonClock — Time Banking × Carbon Tracking</title>
     <meta name="description" content="CarbonClock: exchange time with friends, track your carbon footprint, and get gentle AI nudges toward greener choices." />
     <meta name="theme-color" content="#2f3a1b" />
+    <!-- light / dark before first paint, so there is no flash (same rule as src/utils/theme.js) -->
+    <script>
+      (function () { var p; try { p = localStorage.getItem("cc-theme"); } catch (e) {}
+        document.documentElement.dataset.theme = p === "light" || p === "dark" ? p : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); })();
+    </script>
     <!-- Installable web app (PWA) -->
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png" />
@@ -18,7 +23,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,400..800;1,400&family=Noto+Sans+Devanagari:wght@400..800&family=Noto+Sans+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..700&family=Inter:opsz,wght@14..32,400..800&family=Noto+Sans:ital,wght@0,400..800;1,400&family=Noto+Sans+Devanagari:wght@400..800&family=Noto+Sans+Mono:wght@500;700&display=swap" rel="stylesheet">
     <!-- styles.css and cc-app.css are imported via ES imports in main.jsx (Vite-idiomatic) - not linked here to avoid double-loading -->
 </head>
 <body>

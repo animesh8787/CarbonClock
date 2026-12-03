@@ -7,7 +7,7 @@
  *  - API calls        : NEVER cached (always live data; they go to another
  *                       origin anyway), so nothing stale is ever shown.
  */
-const VERSION = "cc-v5";
+const VERSION = "cc-v6";
 const SHELL = ["/", "/index.html", "/manifest.webmanifest", "/icons/icon-192.png", "/icons/icon-512.png", "/offline.html"];
 
 self.addEventListener("install", (e) => {

@@ -122,10 +122,6 @@
 }
 @media (max-width: 768px) { .header-div .header-actions > .cc-btn--hero { display: none; } }
 
-/* ---------- 14. Dashboard "What do you want to do today?" ------------------
-   It is a <nav>, so the generic `.cc-root nav` rule made it sticky at the top
-   of the screen: it floated over content (and over pop-ups) while scrolling. */
-.cc-root nav.quick-actions { position: static; top: auto; z-index: auto; }
 
 /* ==========================================================================
    29 Nov review: nothing sits on the clock, nothing touches

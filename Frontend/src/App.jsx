@@ -1,4 +1,4 @@
-import { Suspense } from "react";
+import { Suspense, useSyncExternalStore } from "react";
 import lazy from "./utils/lazyRetry";
 import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { Toaster } from "react-hot-toast";
@@ -11,6 +11,7 @@ import AdminRoute from "./routes/AdminRoute";
 import GuestRoute from "./routes/GuestRoute";
 import HomeRoute from "./routes/HomeRoute";
 import BootScreen from "./components/BootScreen";
+import { useThemeSync } from "./utils/theme";
 
 // Landing (gsap/ogl animations) and Contact load on demand, so people who
 // open the app straight to their dashboard never download them.
@@ -31,29 +32,35 @@ const Leaderboard = lazy(() => import("./components/Leaderboard"));
 const Circles = lazy(() => import("./components/Circles"));
 const AdminAnalytics = lazy(() => import("./components/AdminAnalytics"));
 
+const phoneQuery = () => window.matchMedia("(max-width: 900px)");
+const watchPhone = (fn) => { const m = phoneQuery(); m.addEventListener("change", fn); return () => m.removeEventListener("change", fn); };
+
 function App() {
+  const { pathname } = useLocation();
+  useThemeSync(pathname);
+  const phone = useSyncExternalStore(watchPhone, () => phoneQuery().matches);
   return (
     <LanguageProvider>
     <AuthProvider>
-      <ErrorBoundary resetKey={useLocation().pathname}>
+      <ErrorBoundary resetKey={pathname}>
       <div>
         <Toaster
-          position={typeof window !== "undefined" && window.innerWidth <= 900 ? "top-center" : "top-right"}
+          position={phone ? "top-center" : "top-right"}
           containerStyle={{ top: "var(--toast-top, max(12px, env(safe-area-inset-top)))" }}
           gutter={8}
           toastOptions={{
             duration: 5000,
             style: {
-              background: "rgba(30, 37, 17, 0.95)",
+              background: "var(--toast-bg, rgba(30, 37, 17, 0.95))",
               backdropFilter: "blur(12px)",
               WebkitBackdropFilter: "blur(12px)",
-              color: "#eef0e2",
+              color: "var(--toast-ink, #eef0e2)",
               fontSize: "14px",
-              fontFamily: "Figtree, sans-serif",
+              fontFamily: "Inter, system-ui, sans-serif",
               fontWeight: "500",
               padding: "12px 16px",
-              borderRadius: "12px",
-              border: "1px solid rgba(205,211,173,0.25)",
+              borderRadius: "16px",
+              border: "1px solid var(--toast-line, rgba(205,211,173,0.25))",
               maxWidth: "min(92vw, 420px)",
               boxShadow: "0 10px 15px -3px rgba(0,0,0,0.5), 0 4px 6px -2px rgba(0,0,0,0.3)",
             },

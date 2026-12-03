@@ -235,9 +235,6 @@
   }
   .cc-root .sheet-item span { font-size: .72rem; font-weight: 700; color: var(--app-ink-2); }
 
-  /* feedback button sits above the bottom bar */
-  .cc-root .feedback-fab { bottom: calc(var(--bn-h) + 26px + env(safe-area-inset-bottom)) !important; right: 14px !important; }
-
   /* modals become bottom sheets on phones */
   .cc-root .modal-backdrop { align-items: flex-end !important; padding: 0 !important; }
   .cc-root .modal-panel {
@@ -285,12 +282,6 @@
 .cc-root:has(.modal-backdrop) .feedback-fab { display: none !important; }
 .cc-root:has(.modal-backdrop) .app-topbar { z-index: 0 !important; }
 .cc-root .page:has(.modal-backdrop) { z-index: 90; }
-
-@media (max-width: 900px) {
-  /* feedback becomes a small round button so it never covers content */
-  .cc-root .feedback-fab { width: 46px; height: 46px; padding: 0 !important; border-radius: 50% !important; justify-content: center; }
-  .cc-root .feedback-fab .fab-label { display: none; }
-}
 
 /* phones: transport modes 3-up and compact so the GPS recorder is reachable */
 @media (max-width: 560px) {
